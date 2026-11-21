@@ -1,5 +1,12 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
+import {
+  AlertTriangle, Award, Banknote, BookOpen, Building2, CalendarDays,
+  ChartColumn, CheckCircle2, ClipboardList, Clock3, CreditCard, Dna,
+  FileText, FlaskConical, Globe2, GraduationCap, Languages, LockKeyhole,
+  LogIn, Mail, MapPin, Megaphone, MessageCircle, Phone, Search, Users,
+  BriefcaseBusiness, Menu, X,
+} from "lucide-react";
 import logoEnsem from './logo_ensem.png';
 
 // ============================================================
@@ -28,12 +35,47 @@ const T = {
   textMuted: "#7A8FA6",
 };
 
+const ICONS = {
+  alert: AlertTriangle,
+  award: Award,
+  banknote: Banknote,
+  book: BookOpen,
+  building: Building2,
+  calendar: CalendarDays,
+  chart: ChartColumn,
+  check: CheckCircle2,
+  clipboard: ClipboardList,
+  clock: Clock3,
+  creditCard: CreditCard,
+  dna: Dna,
+  file: FileText,
+  flask: FlaskConical,
+  globe: Globe2,
+  graduation: GraduationCap,
+  languages: Languages,
+  lock: LockKeyhole,
+  login: LogIn,
+  mail: Mail,
+  megaphone: Megaphone,
+  message: MessageCircle,
+  phone: Phone,
+  pin: MapPin,
+  search: Search,
+  users: Users,
+  briefcase: BriefcaseBusiness,
+};
+
+function AppIcon({ name, size = 18, ...props }) {
+  const IconComponent = ICONS[name] || FileText;
+  return <IconComponent size={size} aria-hidden="true" {...props} />;
+}
+
 // ============================================================
 // DATOS INSTITUCIONALES
 // ============================================================
 const ESPECIALIDADES = [
   {
-    id: 1, icon: "📐", color: "#1a4a8a", bg: "#e8f0fb",
+    id: 1, icon: "flask", color: "#1a4a8a", bg: "#e8f0fb",
     nombre: "Matemáticas",
     desc: "Forma docentes especializados en el pensamiento lógico-matemático para educación secundaria, con enfoque en didáctica activa y resolución de problemas.",
     perfil: "Analítico, lógico, apasionado por la enseñanza.",
@@ -50,7 +92,7 @@ const ESPECIALIDADES = [
     }
   },
   {
-    id: 2, icon: "📖", color: "#6b2d8b", bg: "#f3eaf9",
+    id: 2, icon: "book", color: "#6b2d8b", bg: "#f3eaf9",
     nombre: "Español",
     desc: "Prepara maestros en lenguaje, literatura y comunicación con capacidad para desarrollar competencias lectoras y escritas en adolescentes.",
     perfil: "Comunicativo, creativo, amante de la lectura.",
@@ -67,7 +109,7 @@ const ESPECIALIDADES = [
     }
   },
   {
-    id: 3, icon: "🌎", color: "#8a1a1a", bg: "#faeaea",
+    id: 3, icon: "globe", color: "#8a1a1a", bg: "#faeaea",
     nombre: "Historia",
     desc: "Forma docentes con sólida formación historiográfica, pensamiento crítico y herramientas para enseñar el pasado de forma significativa.",
     perfil: "Crítico, investigador, apasionado por el conocimiento histórico.",
@@ -84,7 +126,7 @@ const ESPECIALIDADES = [
     }
   },
   {
-    id: 4, icon: "🧬", color: "#1a6b3a", bg: "#e8f7ee",
+    id: 4, icon: "dna", color: "#1a6b3a", bg: "#e8f7ee",
     nombre: "Biología",
     desc: "Prepara docentes con conocimiento profundo de las ciencias de la vida, educación ambiental y metodología científica aplicada al aula.",
     perfil: "Curioso, científico, comprometido con el medio ambiente.",
@@ -101,7 +143,7 @@ const ESPECIALIDADES = [
     }
   },
   {
-    id: 5, icon: "🇬🇧", color: "#7a5c1a", bg: "#fdf6e3",
+    id: 5, icon: "languages", color: "#7a5c1a", bg: "#fdf6e3",
     nombre: "Inglés",
     desc: "Forma docentes bilingües capaces de enseñar inglés con metodologías comunicativas actuales y comprensión intercultural.",
     perfil: "Bilingüe, comunicativo, con vocación intercultural.",
@@ -129,8 +171,8 @@ const FAQ_ITEMS = [
 ];
 
 const TRAMITES = [
-  { id: 1, icono: "📋", titulo: "Titulación", items: ["Acreditar el 100% de créditos del plan","Elaborar y defender Trabajo Recepcional","Aprobar examen profesional ante jurado","Cumplir 480 horas de Servicio Social","No tener adeudos en biblioteca ni administrativos","Tramitar certificado de estudios completos"] },
-  { id: 2, icono: "🤝", titulo: "Servicio Social", items: ["Haber cursado el 70% de los créditos","Descargar y llenar formato SS-01","Seleccionar institución receptora registrada","Entregar documentos en Control Escolar","Carta de presentación lista en 5 días hábiles","Entregar informe final al término de 6 meses"] },
+  { id: 1, icono: "clipboard", titulo: "Titulación", items: ["Acreditar el 100% de créditos del plan","Elaborar y defender Trabajo Recepcional","Aprobar examen profesional ante jurado","Cumplir 480 horas de Servicio Social","No tener adeudos en biblioteca ni administrativos","Tramitar certificado de estudios completos"] },
+  { id: 2, icono: "users", titulo: "Servicio Social", items: ["Haber cursado el 70% de los créditos","Descargar y llenar formato SS-01","Seleccionar institución receptora registrada","Entregar documentos en Control Escolar","Carta de presentación lista en 5 días hábiles","Entregar informe final al término de 6 meses"] },
 ];
 
 const CONTACTO = [
@@ -210,35 +252,35 @@ const NAV_MENUS = {
   aspirantes: {
     label: "Aspirantes",
     items: [
-      { icon: "📢", label: "Convocatorias", href: "#convocatoria" },
-      { icon: "🎓", label: "Oferta académica", href: "#especialidades" },
-      { icon: "📋", label: "Requisitos de ingreso", href: "#tramites" },
-      { icon: "💰", label: "Costos y becas", href: "#contacto" },
+      { icon: "megaphone", label: "Convocatorias", href: "#convocatoria" },
+      { icon: "graduation", label: "Oferta académica", href: "#especialidades" },
+      { icon: "clipboard", label: "Requisitos de ingreso", href: "#tramites" },
+      { icon: "banknote", label: "Costos y becas", href: "#contacto" },
     ]
   },
   alumnos: {
     label: "Alumnos",
     items: [
-      { icon: "📅", label: "Calendario escolar", href: "#hero" },
-      { icon: "🔐", label: "Acceso a SIENSEM", href: "#siensem" },
-      { icon: "🏅", label: "Becas", href: "#contacto" },
-      { icon: "🤝", label: "Servicio social", href: "#tramites" },
+      { icon: "calendar", label: "Calendario escolar", href: "#hero" },
+      { icon: "lock", label: "Acceso a SIENSEM", href: "#siensem" },
+      { icon: "award", label: "Becas", href: "#contacto" },
+      { icon: "users", label: "Servicio social", href: "#tramites" },
     ]
   },
   docentes: {
     label: "Docentes",
     items: [
-      { icon: "📚", label: "Carga académica", href: "#siensem" },
-      { icon: "✅", label: "Listas de asistencia", href: "#siensem" },
-      { icon: "📖", label: "Recursos pedagógicos", href: "#siensem" },
+      { icon: "book", label: "Carga académica", href: "#siensem" },
+      { icon: "check", label: "Listas de asistencia", href: "#siensem" },
+      { icon: "book", label: "Recursos pedagógicos", href: "#siensem" },
     ]
   },
   egresados: {
     label: "Egresados",
     items: [
-      { icon: "💼", label: "Bolsa de trabajo", href: "#contacto" },
-      { icon: "🎓", label: "Titulación", href: "#tramites" },
-      { icon: "📊", label: "Seguimiento egresados", href: "#contacto" },
+      { icon: "briefcase", label: "Bolsa de trabajo", href: "#contacto" },
+      { icon: "graduation", label: "Titulación", href: "#tramites" },
+      { icon: "chart", label: "Seguimiento egresados", href: "#contacto" },
     ]
   },
 };
@@ -262,14 +304,14 @@ function Navbar({ onLoginClick }) {
   }, []);
 
   return (
-    <header style={{
+    <header className="landing-navbar" style={{
       position: "fixed", top: 0, left: 0, right: 0, zIndex: 500,
       background: scrolled ? T.navyFade : "transparent",
       backdropFilter: scrolled ? "blur(12px)" : "none",
       borderBottom: scrolled ? `1px solid rgba(255,255,255,0.08)` : "none",
       transition: "all 0.3s ease",
     }}>
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 24px", display: "flex", alignItems: "center", justifyContent: "space-between", height: 72 }}>
+      <div className="landing-navbar-inner" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 24px", display: "flex", alignItems: "center", justifyContent: "space-between", height: 72 }}>
         {/* Logo */}
         <a href="#" style={{ display: "flex", alignItems: "center", gap: 12, textDecoration: "none" }}>
           <EnsemLogo size={40}/>
@@ -280,7 +322,7 @@ function Navbar({ onLoginClick }) {
         </a>
 
         {/* Desktop Nav */}
-        <nav ref={menuRef} style={{ display: "flex", alignItems: "center", gap: 4 }}>
+        <nav className="landing-desktop-nav" ref={menuRef} style={{ display: "flex", alignItems: "center", gap: 4 }}>
           {Object.entries(NAV_MENUS).map(([key, menu]) => (
             <div key={key} style={{ position: "relative" }}>
               <button
@@ -316,7 +358,7 @@ function Navbar({ onLoginClick }) {
                       }}
                       onMouseEnter={e => e.currentTarget.style.background = "rgba(255,204,0,0.12)"}
                       onMouseLeave={e => e.currentTarget.style.background = "transparent"}>
-                      <span style={{ fontSize: 16 }}>{item.icon}</span>
+                      <AppIcon name={item.icon} size={16} color={T.mustard}/>
                       {item.label}
                     </a>
                   ))}
@@ -327,8 +369,8 @@ function Navbar({ onLoginClick }) {
         </nav>
 
         {/* Right side */}
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <button onClick={onLoginClick}
+        <div className="landing-navbar-actions" style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <button className="landing-navbar-login" onClick={onLoginClick}
             style={{
               background: T.mustard, color: T.navy, border: "none",
               padding: "9px 20px", borderRadius: 8, fontSize: 14, fontWeight: 700,
@@ -340,8 +382,35 @@ function Navbar({ onLoginClick }) {
             onMouseLeave={e => { e.currentTarget.style.background = T.mustard; e.currentTarget.style.transform = "none"; }}>
             Ingresar a SIENSEM
           </button>
+          <button
+            className="landing-menu-toggle"
+            type="button"
+            aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen(!mobileOpen)}
+          >
+            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
         </div>
       </div>
+      {mobileOpen && (
+        <nav className="landing-mobile-nav" aria-label="Navegación móvil">
+          {Object.values(NAV_MENUS).map(menu => (
+            <div key={menu.label} className="landing-mobile-nav-group">
+              <strong>{menu.label}</strong>
+              {menu.items.map(item => (
+                <a key={item.label} href={item.href} onClick={() => setMobileOpen(false)}>
+                  <AppIcon name={item.icon} size={17} color={T.mustard} />
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          ))}
+          <button type="button" onClick={() => { setMobileOpen(false); onLoginClick(); }}>
+            Ingresar a SIENSEM
+          </button>
+        </nav>
+      )}
     </header>
   );
 }
@@ -401,7 +470,7 @@ function Hero({ onLoginClick }) {
         }}>
           {[...Array(4)].map((_, i) => (
             <span key={i} style={{ fontSize: 13, fontWeight: 700, color: T.navy, letterSpacing: "0.03em" }}>
-              📢 CONVOCATORIA 2024-2025 ABIERTA &nbsp;|&nbsp; Inscripción: 15 de enero al 28 de febrero &nbsp;|&nbsp; Proceso de selección: marzo 2025 &nbsp;|&nbsp; Resultados: abril 2025 &nbsp;|&nbsp; Modalidad Mixta · Plan 2022 &nbsp;&nbsp;
+              CONVOCATORIA 2024-2025 · INFORMACIÓN DE REFERENCIA &nbsp;|&nbsp; Inscripción: 15 de enero al 28 de febrero &nbsp;|&nbsp; Proceso de selección: marzo 2025 &nbsp;|&nbsp; Resultados: abril 2025 &nbsp;|&nbsp; Modalidad Mixta · Plan 2022 &nbsp;&nbsp;
             </span>
           ))}
         </div>
@@ -445,7 +514,7 @@ function Hero({ onLoginClick }) {
                 }}
                 onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.boxShadow = "0 8px 28px rgba(255,204,0,0.5)"; }}
                 onMouseLeave={e => { e.currentTarget.style.transform = "none"; e.currentTarget.style.boxShadow = "0 4px 20px rgba(255,204,0,0.4)"; }}>
-                🔐 Ingresar a SIENSEM
+                <AppIcon name="lock" size={18}/> Ingresar a SIENSEM
               </button>
               <a href="#especialidades"
                 style={{
@@ -471,8 +540,8 @@ function Hero({ onLoginClick }) {
             }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                 <div>
-                  <span style={{ fontSize: 24 }}>📅</span>
-                  <h3 style={{ fontSize: 16, fontWeight: 700, color: T.white, marginTop: 8, marginBottom: 4 }}>Calendario Escolar 2024-2025</h3>
+                  <AppIcon name="calendar" size={24} color={T.mustard}/>
+                  <h3 style={{ fontSize: 16, fontWeight: 700, color: T.white, marginTop: 8, marginBottom: 4 }}>Calendario Escolar 2024-2025 · Referencia</h3>
                   <p style={{ fontSize: 13, color: "rgba(255,255,255,0.55)", lineHeight: 1.5 }}>Inicio de semestre · Exámenes · Periodos vacacionales · Días festivos</p>
                 </div>
                 <a href="#" onClick={e => e.preventDefault()}
@@ -482,7 +551,7 @@ function Hero({ onLoginClick }) {
                     textDecoration: "none", whiteSpace: "nowrap",
                     display: "flex", alignItems: "center", gap: 6,
                   }}>
-                  📄 Descargar PDF
+                  <AppIcon name="file" size={16}/> Descargar PDF
                 </a>
               </div>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 8, marginTop: 14 }}>
@@ -509,7 +578,7 @@ function Hero({ onLoginClick }) {
               }}
               onMouseEnter={e => { e.currentTarget.style.background = `linear-gradient(135deg, ${T.mustard}28, ${T.mustard}14)`; e.currentTarget.style.transform = "translateY(-2px)"; }}
               onMouseLeave={e => { e.currentTarget.style.background = `linear-gradient(135deg, ${T.mustard}18, ${T.mustard}08)`; e.currentTarget.style.transform = "none"; }}>
-              <div style={{ fontSize: 28 }}>🔐</div>
+              <AppIcon name="lock" size={28} color={T.mustard}/>
               <h3 style={{ fontSize: 15, fontWeight: 700, color: T.white, margin: "10px 0 6px" }}>Acceso a Plataforma</h3>
               <p style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", marginBottom: 14 }}>Calificaciones, inscripciones, kardex</p>
               <div style={{ display: "flex", alignItems: "center", gap: 6, color: T.mustard, fontSize: 13, fontWeight: 700 }}>
@@ -528,7 +597,7 @@ function Hero({ onLoginClick }) {
                 <span style={{ fontSize: 11, fontWeight: 700, color: "#ff7777", textTransform: "uppercase", letterSpacing: "0.06em" }}>En curso</span>
               </div>
               <h3 style={{ fontSize: 15, fontWeight: 700, color: T.white, marginBottom: 6 }}>Convocatoria Vigente</h3>
-              <p style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", lineHeight: 1.5 }}>Proceso de selección 2025. Inscripciones abiertas hasta el 28 de febrero.</p>
+              <p style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", lineHeight: 1.5 }}>Fechas referenciales del ciclo 2024-2025. Consulta con Control Escolar la convocatoria vigente.</p>
               <a href="#" onClick={e => e.preventDefault()} style={{ color: "#ff9999", fontSize: 12, fontWeight: 700, display: "block", marginTop: 10, textDecoration: "none" }}>Ver convocatoria completa →</a>
             </div>
           </div>
@@ -604,7 +673,7 @@ function EspecialidadesSection({ onLoginClick }) {
               }}>
               <div style={{ background: esp.bg, padding: "24px 24px 18px", borderBottom: `1px solid ${T.gray100}` }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
-                  <div style={{ fontSize: 32 }}>{esp.icon}</div>
+                  <AppIcon name={esp.icon} size={32} color={esp.color}/>
                   <span style={{
                     fontSize: 11, fontWeight: 700, color: esp.color,
                     background: "white", padding: "3px 10px", borderRadius: 20, border: `1px solid ${esp.color}30`,
@@ -622,7 +691,7 @@ function EspecialidadesSection({ onLoginClick }) {
                   </div>
                 </div>
                 <div style={{ fontSize: 12, color: T.textMuted, marginBottom: 14, display: "flex", gap: 6, alignItems: "center" }}>
-                  <span>🏫</span> {esp.campo}
+                  <AppIcon name="building" size={16}/> {esp.campo}
                 </div>
                 <div style={{ display: "flex", gap: 8 }}>
                   <button onClick={() => setActive(active === esp.id ? null : esp.id)}
@@ -633,7 +702,7 @@ function EspecialidadesSection({ onLoginClick }) {
                       fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit",
                       transition: "all 0.2s",
                     }}>
-                    {active === esp.id ? "▲ Cerrar plan" : "📚 Ver plan de estudios"}
+                    {active === esp.id ? "Cerrar plan" : <><AppIcon name="book" size={16}/> Ver plan de estudios</>}
                   </button>
                   <button onClick={onLoginClick}
                     style={{
@@ -720,16 +789,16 @@ function SiensemSection({ onLoginClick }) {
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 14, marginBottom: 40 }}>
           {[
-            { icon: "📊", label: "Calificaciones", desc: "Consulta y captura" },
-            { icon: "📄", label: "Kardex", desc: "Historial académico" },
-            { icon: "📋", label: "Inscripciones", desc: "Por semestre" },
-            { icon: "📅", label: "Asistencias", desc: "Control en tiempo real" },
+            { icon: "chart", label: "Calificaciones", desc: "Consulta y captura" },
+            { icon: "file", label: "Kardex", desc: "Historial académico" },
+            { icon: "clipboard", label: "Inscripciones", desc: "Por semestre" },
+            { icon: "calendar", label: "Asistencias", desc: "Control en tiempo real" },
           ].map((f, i) => (
             <div key={i} style={{
               background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)",
               borderRadius: 12, padding: "18px 14px", textAlign: "center",
             }}>
-              <div style={{ fontSize: 28, marginBottom: 8 }}>{f.icon}</div>
+              <div style={{ marginBottom: 8 }}><AppIcon name={f.icon} size={28} color={T.mustard}/></div>
               <div style={{ fontSize: 14, fontWeight: 700, color: T.white, marginBottom: 4 }}>{f.label}</div>
               <div style={{ fontSize: 12, color: "rgba(255,255,255,0.45)" }}>{f.desc}</div>
             </div>
@@ -748,7 +817,7 @@ function SiensemSection({ onLoginClick }) {
             }}
             onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.boxShadow = "0 8px 32px rgba(255,204,0,0.5)"; }}
             onMouseLeave={e => { e.currentTarget.style.transform = "none"; e.currentTarget.style.boxShadow = "0 4px 24px rgba(255,204,0,0.4)"; }}>
-            🔐 Iniciar sesión en SIENSEM
+            <AppIcon name="lock" size={18}/> Iniciar sesión en SIENSEM
           </button>
         </div>
         <p style={{ fontSize: 12, color: "rgba(255,255,255,0.3)", marginTop: 14 }}>
@@ -847,7 +916,7 @@ function TramitesSection() {
               }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 16 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                    <span style={{ fontSize: 26 }}>{t.icono}</span>
+                    <AppIcon name={t.icono} size={26} color={T.navy}/>
                     <h3 style={{ fontSize: 18, fontWeight: 800, color: T.navy }}>{t.titulo}</h3>
                   </div>
                   <div style={{ textAlign: "right" }}>
@@ -928,7 +997,7 @@ function ContactoSection() {
             background: "rgba(255,255,255,0.06)", border: "1.5px solid rgba(255,255,255,0.14)",
             borderRadius: 10, padding: "10px 16px",
           }}>
-            <span style={{ color: T.mustard }}>🔍</span>
+            <AppIcon name="search" size={18} color={T.mustard}/>
             <input value={query} onChange={e => setQuery(e.target.value)}
               placeholder="Buscar en directorio..."
               style={{ background: "transparent", border: "none", outline: "none", color: T.white, fontSize: 14, fontFamily: "inherit", flex: 1 }}/>
@@ -949,17 +1018,21 @@ function ContactoSection() {
                 display: "flex", alignItems: "center", justifyContent: "center",
                 fontSize: 18,
               }}>
-                {c.nombre === "Dirección General" ? "🏛" : c.nombre === "Control Escolar" ? "📋" : c.nombre === "Subdirección Académica" ? "📚" : "📢"}
+                <AppIcon
+                  name={c.nombre === "Dirección General" ? "building" : c.nombre === "Control Escolar" ? "clipboard" : c.nombre === "Subdirección Académica" ? "book" : "megaphone"}
+                  size={20}
+                  color={T.mustard}
+                />
               </div>
               <div style={{ flex: 1 }}>
                 <div style={{ fontSize: 14, fontWeight: 700, color: T.white, marginBottom: 2 }}>{c.nombre}</div>
                 <div style={{ fontSize: 12, color: "rgba(255,255,255,0.45)", marginBottom: 8 }}>{c.cargo}</div>
                 <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
                   <a href={`tel:${c.tel}`} style={{ fontSize: 12, color: T.mustard, textDecoration: "none", display: "flex", gap: 4 }}>
-                    📞 {c.tel}
+                    <AppIcon name="phone" size={14}/> {c.tel}
                   </a>
                   <a href={`mailto:${c.email}`} style={{ fontSize: 12, color: "rgba(255,255,255,0.45)", textDecoration: "none" }}>
-                    ✉ {c.email}
+                    <AppIcon name="mail" size={14}/> {c.email}
                   </a>
                 </div>
               </div>
@@ -973,13 +1046,13 @@ function ContactoSection() {
             <h3 style={{ fontSize: 18, fontWeight: 700, color: T.white, marginBottom: 16 }}>Información de contacto</h3>
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               {[
-                { icon: "📍", label: "Dirección", val: "Av. Adolfo López Mateos Ote. 1058, Toluca, Estado de México, C.P. 50010" },
-                { icon: "🕐", label: "Horarios", val: "Lunes a Viernes: 8:00 - 20:00 hrs · Sábado: 8:00 - 14:00 hrs" },
-                { icon: "📞", label: "Central", val: "(722) 215-4060 / (722) 215-4061" },
-                { icon: "✉", label: "General", val: "contacto@ensem.edu.mx" },
+                { icon: "pin", label: "Dirección", val: "Av. Adolfo López Mateos Ote. 1058, Toluca, Estado de México, C.P. 50010" },
+                { icon: "clock", label: "Horarios", val: "Lunes a Viernes: 8:00 - 20:00 hrs · Sábado: 8:00 - 14:00 hrs" },
+                { icon: "phone", label: "Central", val: "(722) 215-4060 / (722) 215-4061" },
+                { icon: "mail", label: "General", val: "contacto@ensem.edu.mx" },
               ].map((info, i) => (
                 <div key={i} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-                  <span style={{ fontSize: 16, flexShrink: 0, marginTop: 1 }}>{info.icon}</span>
+                  <AppIcon name={info.icon} size={16} color={T.mustard}/>
                   <div>
                     <div style={{ fontSize: 11, fontWeight: 700, color: T.mustard, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 2 }}>{info.label}</div>
                     <div style={{ fontSize: 13, color: "rgba(255,255,255,0.55)", lineHeight: 1.5 }}>{info.val}</div>
@@ -994,7 +1067,7 @@ function ContactoSection() {
                   background: "#25d366", color: "white", padding: "11px 20px",
                   borderRadius: 8, fontSize: 14, fontWeight: 700, textDecoration: "none",
                 }}>
-                💬 WhatsApp
+                <AppIcon name="message" size={16}/> WhatsApp
               </a>
               <a href="mailto:contacto@ensem.edu.mx"
                 style={{
@@ -1002,7 +1075,7 @@ function ContactoSection() {
                   background: T.mustard, color: T.navy, padding: "11px 20px",
                   borderRadius: 8, fontSize: 14, fontWeight: 700, textDecoration: "none",
                 }}>
-                ✉ Enviar correo
+                <AppIcon name="mail" size={16}/> Enviar correo
               </a>
             </div>
           </div>
@@ -1041,7 +1114,7 @@ function Footer({ onLoginClick }) {
               Escuela Normal Superior del Estado de México. Formamos docentes de excelencia para transformar la educación secundaria.
             </p>
             <div style={{ display: "flex", gap: 10, marginTop: 16 }}>
-              {["📘 Facebook", "🐦 Twitter", "📸 Instagram", "▶️ YouTube"].map((s, i) => (
+              {["Facebook", "Twitter", "Instagram", "YouTube"].map((s, i) => (
                 <a key={i} href="#" onClick={e => e.preventDefault()}
                   style={{
                     fontSize: 11, color: "rgba(255,255,255,0.35)", textDecoration: "none",
@@ -1078,7 +1151,7 @@ function Footer({ onLoginClick }) {
         </div>
         <div style={{ borderTop: "1px solid rgba(255,255,255,0.07)", paddingTop: 20, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
           <span style={{ fontSize: 12, color: "rgba(255,255,255,0.25)" }}>
-            © 2024 E.N.S.E.M. – Todos los derechos reservados. Secretaría de Educación del Estado de México.
+            © {new Date().getFullYear()} E.N.S.E.M. – Todos los derechos reservados. Secretaría de Educación del Estado de México.
           </span>
           <span style={{ fontSize: 12, color: "rgba(255,255,255,0.25)" }}>
             Formemos hombres que forjen pueblos
@@ -1105,7 +1178,7 @@ function LoginModal({ open, onClose }) {
     
     try {
       // Llamar al endpoint real de login
-      const response = await fetch('http://localhost:3000/api/auth/login', {
+      const response = await fetch('http://localhost:3001/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password: pass })
@@ -1122,12 +1195,12 @@ function LoginModal({ open, onClose }) {
       // Guardar JWT y datos del usuario
       localStorage.setItem('auth', data.token);
       localStorage.setItem('user', JSON.stringify(data.user));
-      console.log('✅ Login exitoso:', data.user);
+      console.log('Login exitoso:', data.user);
       setLoading(false);
       onClose();
       navigate("/sistema");
     } catch (error) {
-      console.error('❌ Error en login:', error);
+      console.error('Error en login:', error);
       setErr("Error conectando al servidor. Intenta más tarde.");
       setLoading(false);
     }
@@ -1135,7 +1208,7 @@ function LoginModal({ open, onClose }) {
 
   if (!open) return null;
   return (
-    <div style={{
+    <div className="landing-login-card" style={{
       position: "fixed", inset: 0, zIndex: 2000,
       background: "rgba(0,15,31,0.85)", backdropFilter: "blur(8px)",
       display: "flex", alignItems: "center", justifyContent: "center",
@@ -1206,7 +1279,7 @@ function LoginModal({ open, onClose }) {
               cursor: loading ? "wait" : "pointer", fontFamily: "inherit",
               display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
             }}>
-            {loading ? "Verificando..." : "🔐 Iniciar sesión"}
+            {loading ? "Verificando..." : <><AppIcon name="lock" size={16}/> Iniciar sesión</>}
           </button>
           <div style={{ textAlign: "center", marginTop: 14 }}>
             <a href="#" onClick={e => e.preventDefault()} style={{ fontSize: 13, color: T.navy, textDecoration: "none", fontWeight: 500 }}>
@@ -1229,7 +1302,7 @@ function LandingPage() {
   const [loginOpen, setLoginOpen] = useState(false);
 
   return (
-    <>
+    <div className="landing-page">
       <style>{GLOBALS}</style>
       <Navbar onLoginClick={() => setLoginOpen(true)} />
       <main>
@@ -1243,10 +1316,9 @@ function LandingPage() {
       </main>
       <Footer onLoginClick={() => setLoginOpen(true)} />
       <LoginModal open={loginOpen} onClose={() => setLoginOpen(false)} />
-    </>
+    </div>
   );
 }
 
 // SOLO UN EXPORT DEFAULT POR ARCHIVO
 export default LandingPage;
-

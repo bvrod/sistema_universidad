@@ -4,6 +4,13 @@ import {
   BarChart, Bar, LineChart, Line, PieChart, Pie, Cell,
   XAxis, YAxis, Tooltip, ResponsiveContainer, Legend,
 } from "recharts";
+import {
+  AlertTriangle, Award, Banknote, BookOpen, Building2, CalendarDays,
+  ChartColumn, Check, CheckCircle2, ClipboardList, Clock3, CreditCard,
+  Dna, FileText, FlaskConical, Globe2, GraduationCap, Languages,
+  LayoutDashboard, Mail, Megaphone, Pencil, Phone, Pin, Save, Search,
+  ShieldCheck, UserRound, Users, Wallet, Menu, X,
+} from "lucide-react";
 
 // ============================================================
 // PALETA INSTITUCIONAL
@@ -62,6 +69,48 @@ const C = {
   warningBg:  T.warningBg,
   warningBd:  T.warningBd,
 };
+
+const ICONS = {
+  alert: AlertTriangle,
+  award: Award,
+  banknote: Banknote,
+  book: BookOpen,
+  building: Building2,
+  calendar: CalendarDays,
+  chart: ChartColumn,
+  check: Check,
+  checkCircle: CheckCircle2,
+  clipboard: ClipboardList,
+  clock: Clock3,
+  creditCard: CreditCard,
+  dna: Dna,
+  file: FileText,
+  flask: FlaskConical,
+  globe: Globe2,
+  graduation: GraduationCap,
+  languages: Languages,
+  dashboard: LayoutDashboard,
+  mail: Mail,
+  megaphone: Megaphone,
+  pencil: Pencil,
+  phone: Phone,
+  pin: Pin,
+  save: Save,
+  search: Search,
+  shield: ShieldCheck,
+  teacher: UserRound,
+  users: Users,
+  wallet: Wallet,
+};
+
+function AppIcon({ name, size = 18, ...props }) {
+  const IconComponent = ICONS[name] || FileText;
+  return <IconComponent size={size} aria-hidden="true" {...props} />;
+}
+
+function pluralize(count, singular, plural = `${singular}s`) {
+  return `${count} ${count === 1 ? singular : plural}`;
+}
 
 // ============================================================
 // DATOS MOCK (autónomos, sin servidor)
@@ -183,10 +232,10 @@ const DOCENTES_MOCK = [
 ];
 
 const GRUPOS_MOCK = [
-  {id:1,clave:"MAT-3A",carrera_id:1,semestre:3,docente_id:1,periodo:"2024-1",cupo:35},
-  {id:2,clave:"MAT-3B",carrera_id:1,semestre:3,docente_id:1,periodo:"2024-1",cupo:35},
-  {id:3,clave:"ESP-2A",carrera_id:2,semestre:2,docente_id:2,periodo:"2024-1",cupo:30},
-  {id:4,clave:"HIS-5A",carrera_id:3,semestre:5,docente_id:3,periodo:"2024-1",cupo:28},
+  {id:1,clave:"MAT-3A",carrera_id:1,semestre:3,docente_id:1,periodo:"2025-1",cupo:35},
+  {id:2,clave:"MAT-3B",carrera_id:1,semestre:3,docente_id:1,periodo:"2025-1",cupo:35},
+  {id:3,clave:"ESP-2A",carrera_id:2,semestre:2,docente_id:2,periodo:"2025-1",cupo:30},
+  {id:4,clave:"HIS-5A",carrera_id:3,semestre:5,docente_id:3,periodo:"2025-1",cupo:28},
 ];
 
 const ALUMNOS_POR_GRUPO = {
@@ -223,10 +272,10 @@ const HORARIO_MOCK = [
 ];
 
 const AVISOS_MOCK = [
-  {id:1,titulo:"Inscripción de semestre abierta",tipo:"danger",  fecha:"2025-04-15",contenido:"La reinscripción para el periodo 2024-2 está abierta. Plazo hasta el 30 de abril de 2025.",icon:"📌"},
-  {id:2,titulo:"Actualización del calendario académico",tipo:"navy",fecha:"2025-04-12",contenido:"Se han reprogramado las fechas de evaluación extraordinaria. Revisa el calendario en la página de Control Escolar.",icon:"📋"},
-  {id:3,titulo:"Convocatoria de becas disponible",tipo:"success",fecha:"2025-04-10",contenido:"Abierta la convocatoria para becas de estímulo académico 2024-2. Requisito: promedio mínimo 8.5.",icon:"🎓"},
-  {id:4,titulo:"Jornada de Práctica Docente — Recordatorio",tipo:"warning",fecha:"2025-04-08",contenido:"Recordar entregar el plan de clase sellado antes del 20 de abril. Dirigirse a la oficina de Prácticas.",icon:"📚"},
+  {id:1,titulo:"Inscripción de semestre abierta",tipo:"danger",  fecha:"2025-04-15",contenido:"La reinscripción para el periodo 2025-1 está abierta. Plazo hasta el 30 de abril de 2025.",icon:"pin"},
+  {id:2,titulo:"Actualización del calendario académico",tipo:"navy",fecha:"2025-04-12",contenido:"Se han reprogramado las fechas de evaluación extraordinaria. Revisa el calendario en la página de Control Escolar.",icon:"clipboard"},
+  {id:3,titulo:"Convocatoria de becas disponible",tipo:"success",fecha:"2025-04-10",contenido:"Abierta la convocatoria para becas de estímulo académico 2025-1. Requisito: promedio mínimo 8.5.",icon:"graduation"},
+  {id:4,titulo:"Jornada de Práctica Docente — Recordatorio",tipo:"warning",fecha:"2025-04-08",contenido:"Recordar entregar el plan de clase sellado antes del 20 de abril. Dirigirse a la oficina de Prácticas.",icon:"book"},
 ];
 
 const GRAFICA_INSCRIPCIONES = [
@@ -289,7 +338,9 @@ const GLOBAL_CSS = `
   @keyframes spin    {to{transform:rotate(360deg)}}
   @keyframes pop     {0%{opacity:0;transform:scale(0.92) translateY(-16px)}60%{transform:scale(1.02)}100%{opacity:1;transform:scale(1) translateY(0)}}
   @keyframes bar     {from{width:0}to{width:100%}}
-  *{box-sizing:border-box;} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
+  *{box-sizing:border-box;} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;text-align:left;}
+  h1,h2,h3{letter-spacing:normal;}
+  button:disabled{cursor:not-allowed;}
   input:focus,select:focus{outline:none!important;} button{font-family:inherit;}
 `;
 
@@ -320,7 +371,7 @@ function Toast({ msg, onClose }) {
       minWidth:300, boxShadow:"0 4px 20px rgba(0,0,0,0.12)",
       animation:"slideUp 0.25s ease",
     }}>
-      <span style={{fontSize:16,color:isErr?C.danger:C.success}}>{isErr?"⚠":"✓"}</span>
+      <AppIcon name={isErr?"alert":"checkCircle"} size={16} color={isErr?C.danger:C.success}/>
       <span style={{flex:1,fontSize:14,color:C.textMain,fontWeight:500}}>{msg.text}</span>
       <button onClick={onClose} style={{background:"none",border:"none",cursor:"pointer",color:C.textMuted,fontSize:18}}>×</button>
     </div>
@@ -333,7 +384,10 @@ function Badge({ tipo }) {
     especialidad:   ["#6b2d8b","#f5eafd","Especialidad"],
     practica:       [C.success, C.successBg,"Práctica"],
     activo:         [C.success, C.successBg,"Activo"],
-    inscrito:       [C.primary,"#e8edf5","Inscrito"],
+    presente:       [C.success, C.successBg,"Presente"],
+    falta:          [C.danger, C.dangerBg,"Falta"],
+    justificada:    [C.warning, C.warningBg,"Justificada"],
+    retardo:        ["#1d4ed8","#eff6ff","Retardo"],
     "ACREDITADA":   [C.success, C.successBg,"Acreditada"],
     "EN CURSO":     [C.warning, C.warningBg,"En curso"],
     "NO ACREDITADA":[C.danger,  C.dangerBg, "No acreditada"],
@@ -371,7 +425,7 @@ function StatCard({ label, value, icon, color, sub }) {
           <p style={{margin:0,fontSize:28,fontWeight:800,color:C.textMain}}>{value}</p>
           {sub && <p style={{margin:"4px 0 0",fontSize:12,color:C.textMuted}}>{sub}</p>}
         </div>
-        <div style={{width:44,height:44,borderRadius:10,background:color+"18",display:"flex",alignItems:"center",justifyContent:"center",fontSize:22}}>{icon}</div>
+        <div style={{width:44,height:44,borderRadius:10,background:color+"18",display:"flex",alignItems:"center",justifyContent:"center",color}}><AppIcon name={icon} size={22}/></div>
       </div>
     </Card>
   );
@@ -437,9 +491,10 @@ function Btn({ children, variant="accent", size="md", onClick, disabled, fullWid
       onMouseEnter={()=>setHov(true)} onMouseLeave={()=>setHov(false)}
       style={{display:"inline-flex",alignItems:"center",justifyContent:"center",gap:6,
         border:"none",borderRadius:7,cursor:disabled?"not-allowed":"pointer",
-        fontWeight:600,transition:"all 0.15s",opacity:disabled?0.55:1,
-        whiteSpace:"nowrap",width:fullWidth?"100%":"auto",...sz[size],...vr[variant]}}>
-      {icon && <span style={{fontSize:13}}>{icon}</span>}
+        fontWeight:600,transition:"all 0.15s",
+        whiteSpace:"nowrap",width:fullWidth?"100%":"auto",...sz[size],
+        ...(disabled?{background:"#e2e8f0",color:"#334155",opacity:1}:vr[variant])}}>
+      {icon && (icon === "+" ? <span aria-hidden="true">{icon}</span> : <AppIcon name={icon} size={15}/>)}
       {children}
     </button>
   );
@@ -591,7 +646,7 @@ function LoginPage({ onLogin }) {
 
     let resp;
     try {
-      resp = await fetch("http://localhost:3000/api/auth/login", {
+      resp = await fetch("http://localhost:3001/api/auth/login", {
         method:  "POST",
         headers: { "Content-Type": "application/json" },
         body:    JSON.stringify({ email, password: pass }),
@@ -656,7 +711,7 @@ function LoginPage({ onLogin }) {
             </div>
             {err && (
               <div style={{margin:"14px 0 0",padding:"10px 14px",borderRadius:8,background:C.dangerBg,border:`1px solid ${C.dangerBd}`,color:C.danger,fontSize:13,display:"flex",gap:8,alignItems:"center"}}>
-                <span>⚠</span><span>{err}</span>
+                <AppIcon name="alert" size={16}/><span>{err}</span>
               </div>
             )}
             <button onClick={handle} disabled={loading}
@@ -675,10 +730,10 @@ function LoginPage({ onLogin }) {
           </button>
           {showHelp && (
             <div style={{marginTop:8,display:"flex",flexDirection:"column",gap:6}}>
-              {[{label:"Administrador",u:USUARIOS_MOCK[0],icon:"👨‍💼"},{label:"Docente",u:USUARIOS_MOCK[1],icon:"🧑‍🏫"},{label:"Alumno",u:USUARIOS_MOCK[2],icon:"🎓"}].map(({label,u,icon})=>(
+              {[{label:"Administrador",u:USUARIOS_MOCK[0],icon:"building"},{label:"Docente",u:USUARIOS_MOCK[1],icon:"teacher"},{label:"Alumno",u:USUARIOS_MOCK[2],icon:"graduation"}].map(({label,u,icon})=>(
                 <button key={u.id} onClick={()=>{setEmail(u.email);setPass(u.password);}}
                   style={{padding:"10px 14px",background:"rgba(255,255,255,0.1)",border:"1px solid rgba(255,255,255,0.2)",borderRadius:8,cursor:"pointer",display:"flex",justifyContent:"space-between",alignItems:"center",fontFamily:"inherit"}}>
-                  <span style={{fontSize:13,color:C.white,display:"flex",gap:8,alignItems:"center"}}><span>{icon}</span><span>{label}</span></span>
+                  <span style={{fontSize:13,color:C.white,display:"flex",gap:8,alignItems:"center"}}><AppIcon name={icon} size={16}/><span>{label}</span></span>
                   <span style={{fontSize:12,color:"rgba(255,255,255,0.45)"}}>{u.email}</span>
                 </button>
               ))}
@@ -695,38 +750,38 @@ function LoginPage({ onLogin }) {
 // ============================================================
 const NAV = {
   admin:[
-    {key:"dashboard",icon:"⊞",label:"Dashboard"},
-    {key:"alumnos",icon:"👥",label:"Expedientes"},
-    {key:"docentes",icon:"🧑‍🏫",label:"Docentes / Nómina"},
-    {key:"carreras",icon:"🎓",label:"Carreras"},
-    {key:"grupos",icon:"🏛",label:"Grupos"},
-    {key:"inscripciones",icon:"📋",label:"Inscripciones"},
-    {key:"calificaciones-admin",icon:"📊",label:"Calificaciones"},
-    {key:"avisos",icon:"📢",label:"Tablero Avisos"},
+    {key:"dashboard",icon:"dashboard",label:"Dashboard"},
+    {key:"alumnos",icon:"users",label:"Expedientes"},
+    {key:"docentes",icon:"teacher",label:"Docentes / Nómina"},
+    {key:"carreras",icon:"graduation",label:"Carreras"},
+    {key:"grupos",icon:"building",label:"Grupos"},
+    {key:"inscripciones",icon:"clipboard",label:"Inscripciones"},
+    {key:"calificaciones-admin",icon:"chart",label:"Calificaciones"},
+    {key:"avisos",icon:"megaphone",label:"Tablero Avisos"},
   ],
   docente:[
-    {key:"dashboard",icon:"⊞",label:"Dashboard"},
-    {key:"mis-grupos",icon:"🏛",label:"Mis Grupos"},
-    {key:"calificaciones",icon:"📊",label:"Capturar Calificaciones"},
-    {key:"horario-docente",icon:"📅",label:"Mi Horario"},
-    {key:"avisos",icon:"📢",label:"Tablero Avisos"},
+    {key:"dashboard",icon:"dashboard",label:"Dashboard"},
+    {key:"mis-grupos",icon:"building",label:"Mis Grupos"},
+    {key:"calificaciones",icon:"chart",label:"Capturar Calificaciones"},
+    {key:"horario-docente",icon:"calendar",label:"Mi Horario"},
+    {key:"avisos",icon:"megaphone",label:"Tablero Avisos"},
   ],
   alumno:[
-    {key:"dashboard",icon:"⊞",label:"Dashboard"},
-    {key:"mis-materias",icon:"📖",label:"Mis Materias"},
-    {key:"horario",icon:"📅",label:"Mi Horario"},
-    {key:"kardex",icon:"📄",label:"Kardex / Boleta"},
-    {key:"pagos",icon:"💳",label:"Pagos y Becas"},
-    {key:"avisos",icon:"📢",label:"Tablero Avisos"},
+    {key:"dashboard",icon:"dashboard",label:"Dashboard"},
+    {key:"mis-materias",icon:"book",label:"Mis Materias"},
+    {key:"horario",icon:"calendar",label:"Mi Horario"},
+    {key:"kardex",icon:"file",label:"Kardex / Boleta"},
+    {key:"pagos",icon:"wallet",label:"Pagos y Becas"},
+    {key:"avisos",icon:"megaphone",label:"Tablero Avisos"},
   ],
 };
 
-function Sidebar({ page, onNav, user, onLogout }) {
+function Sidebar({ page, onNav, user, onLogout, open, onClose }) {
   const [hov,setHov] = useState(null);
   const items = NAV[user?.rol] || [];
   const initials = (user?.nombre||"").split(" ").map(w=>w[0]).slice(0,2).join("");
   return (
-    <div style={{width:228,background:C.primary,display:"flex",flexDirection:"column",minHeight:"100vh",position:"fixed",left:0,top:0,zIndex:200}}>
+    <div className={`system-sidebar${open ? " is-open" : ""}`} style={{width:228,background:C.primary,display:"flex",flexDirection:"column",minHeight:"100vh",position:"fixed",left:0,top:0,zIndex:200}}>
       <div style={{padding:"18px 18px 14px",borderBottom:"1px solid rgba(255,255,255,0.12)",display:"flex",alignItems:"center",gap:10}}>
         <EnsemLogo size={36}/>
         <div>
@@ -739,12 +794,12 @@ function Sidebar({ page, onNav, user, onLogout }) {
         {items.map(item=>{
           const active=page===item.key, isHov=hov===item.key;
           return (
-            <button key={item.key} onClick={()=>onNav(item.key)}
+            <button key={item.key} onClick={()=>{onNav(item.key);onClose();}}
               onMouseEnter={()=>setHov(item.key)} onMouseLeave={()=>setHov(null)}
               style={{display:"flex",alignItems:"center",gap:10,width:"100%",padding:"10px 12px",borderRadius:8,border:"none",cursor:"pointer",marginBottom:2,textAlign:"left",transition:"all 0.12s",fontFamily:"inherit",
                 background:active?C.accent:isHov?"rgba(255,255,255,0.1)":"transparent",
                 color:active?C.textMain:C.white,fontSize:14,fontWeight:active?700:400}}>
-              <span style={{fontSize:16,opacity:active?1:0.8}}>{item.icon}</span>
+              <span style={{display:"flex",opacity:active?1:0.8}}><AppIcon name={item.icon} size={17}/></span>
               <span style={{flex:1}}>{item.label}</span>
               {active && <div style={{width:4,height:4,borderRadius:"50%",background:C.primary}}/>}
             </button>
@@ -767,16 +822,25 @@ function Sidebar({ page, onNav, user, onLogout }) {
   );
 }
 
-function Navbar({ label, user }) {
+function Navbar({ label, user, onMenuClick, mobileMenuOpen }) {
   return (
-    <div style={{height:56,background:C.primary,display:"flex",alignItems:"center",justifyContent:"space-between",padding:"0 28px",position:"sticky",top:0,zIndex:100}}>
+    <div className="system-navbar" style={{height:56,background:C.primary,display:"flex",alignItems:"center",justifyContent:"space-between",padding:"0 28px",position:"sticky",top:0,zIndex:100}}>
       <div style={{display:"flex",alignItems:"center",gap:8}}>
+        <button
+          className="system-mobile-toggle"
+          type="button"
+          aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
+          aria-expanded={mobileMenuOpen}
+          onClick={onMenuClick}
+        >
+          {mobileMenuOpen ? <X size={21} /> : <Menu size={21} />}
+        </button>
         <span style={{fontSize:13,color:"rgba(255,255,255,0.55)"}}>ENSEM</span>
         <span style={{color:"rgba(255,255,255,0.3)"}}>›</span>
         <span style={{fontSize:14,fontWeight:600,color:C.white}}>{label}</span>
       </div>
       <div style={{display:"flex",alignItems:"center",gap:14}}>
-        <span style={{fontSize:13,color:"rgba(255,255,255,0.55)"}}>Ciclo escolar 2024</span>
+        <span style={{fontSize:13,color:"rgba(255,255,255,0.55)"}}>Ciclo escolar 2024-2025</span>
         <div style={{width:1,height:16,background:"rgba(255,255,255,0.2)"}}/>
         <div style={{display:"flex",alignItems:"center",gap:8}}>
           <div style={{width:30,height:30,borderRadius:"50%",background:C.accent,display:"flex",alignItems:"center",justifyContent:"center",fontSize:11,fontWeight:800,color:C.textMain}}>
@@ -805,7 +869,7 @@ function AvisosPage() {
         {AVISOS_MOCK.map(av=>(
           <Card key={av.id} style={{padding:"20px 24px",borderLeft:`4px solid ${colorMap[av.tipo]||C.primary}`,background:bgMap[av.tipo]||"transparent"}}>
             <div style={{display:"flex",gap:16,alignItems:"flex-start"}}>
-              <span style={{fontSize:28,lineHeight:1,flexShrink:0}}>{av.icon}</span>
+              <span style={{lineHeight:1,flexShrink:0}}><AppIcon name={av.icon} size={24}/></span>
               <div style={{flex:1}}>
                 <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",flexWrap:"wrap",gap:8,marginBottom:6}}>
                   <h3 style={{margin:0,fontSize:15,fontWeight:700,color:C.textMain}}>{av.titulo}</h3>
@@ -827,16 +891,16 @@ function AvisosPage() {
 function DashboardAdmin({ state }) {
   const activos = state.alumnos.filter(a=>a.estatus==="activo").length;
   const totalMat = Object.values(MATERIAS_MAP).flatMap(s=>Object.values(s)).flat().length;
-  const sueldoTotal = state.docentes.reduce((sum,d)=>sum+(d.sueldo||0),0);
+  const sueldoTotal = state.docentes.reduce((sum, d) => sum + Number(d.sueldo || 0), 0);
 
   return (
     <div style={{animation:"fadeIn 0.4s ease"}}>
-      <SectionHeader title="Panel Administrativo" subtitle="Escuela Normal Superior del Estado de México · Ciclo 2024"/>
+      <SectionHeader title="Panel Administrativo" subtitle="Escuela Normal Superior del Estado de México · Ciclo 2024-2025 · Datos de demostración"/>
       <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:16,marginBottom:24}}>
-        <StatCard label="Alumnos activos"  value={activos}               icon="👥" color={C.primary}  sub={`De ${state.alumnos.length} registrados`}/>
-        <StatCard label="Especialidades"   value={CARRERAS.length}        icon="🎓" color="#1B5495"    sub="Plan 2022"/>
-        <StatCard label="Docentes"         value={state.docentes.length}  icon="🧑‍🏫" color={C.accent}  sub="En activo"/>
-        <StatCard label="Materias totales" value={totalMat}               icon="📚" color={C.success}  sub="En los programas"/>
+        <StatCard label="Alumnos activos"  value={activos}               icon="users" color={C.primary}  sub={`De ${state.alumnos.length} registrados`}/>
+        <StatCard label="Especialidades"   value={CARRERAS.length}        icon="graduation" color="#1B5495"    sub="Plan 2022"/>
+        <StatCard label="Docentes"         value={state.docentes.length}  icon="teacher" color={C.accent}  sub="En activo"/>
+        <StatCard label="Materias totales" value={totalMat}               icon="book" color={C.success}  sub="En los programas"/>
       </div>
       <div style={{display:"grid",gridTemplateColumns:"1.2fr 1fr",gap:16,marginBottom:16}}>
         <Card style={{padding:"20px 24px"}}>
@@ -844,9 +908,10 @@ function DashboardAdmin({ state }) {
           <ResponsiveContainer width="100%" height={200}>
             <LineChart data={GRAFICA_INSCRIPCIONES}>
               <XAxis dataKey="mes" tick={{fontSize:12,fill:C.textMuted}} axisLine={false} tickLine={false}/>
-              <YAxis tick={{fontSize:12,fill:C.textMuted}} axisLine={false} tickLine={false} domain={[100,130]}/>
+              <YAxis tick={{fontSize:12,fill:C.textMuted}} axisLine={false} tickLine={false} domain={[0,"dataMax"]} allowDecimals={false}/>
               <Tooltip contentStyle={{borderRadius:8,border:`1px solid ${C.border}`,fontSize:13}}/>
-              <Line type="monotone" dataKey="alumnos" stroke={C.primary} strokeWidth={2.5} dot={{fill:C.primary,r:3}} name="Alumnos"/>
+              <Line type="monotone" dataKey="alumnos" stroke={C.primary} strokeWidth={2.5} dot={{fill:C.primary,r:3}} connectNulls name="Alumnos"/>
+              <Legend wrapperStyle={{fontSize:12}}/>
             </LineChart>
           </ResponsiveContainer>
         </Card>
@@ -854,7 +919,7 @@ function DashboardAdmin({ state }) {
           <h3 style={{margin:"0 0 16px",fontSize:15,fontWeight:700,color:C.textMain}}>Distribución por especialidad</h3>
           <ResponsiveContainer width="100%" height={200}>
             <PieChart>
-              <Pie data={GRAFICA_ESPECIALIDADES} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={80} label={({name,value})=>`${value}`}>
+              <Pie data={GRAFICA_ESPECIALIDADES} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={80} label={({name,value})=>`${name}: ${value}`} stroke="none" paddingAngle={0}>
                 {GRAFICA_ESPECIALIDADES.map((_,i)=><Cell key={i} fill={PALETTE_CHART[i%PALETTE_CHART.length]}/>)}
               </Pie>
               <Tooltip contentStyle={{borderRadius:8,border:`1px solid ${C.border}`,fontSize:13}}/>
@@ -871,6 +936,7 @@ function DashboardAdmin({ state }) {
               <XAxis dataKey="rango" tick={{fontSize:12,fill:C.textMuted}} axisLine={false} tickLine={false}/>
               <YAxis tick={{fontSize:12,fill:C.textMuted}} axisLine={false} tickLine={false}/>
               <Tooltip contentStyle={{borderRadius:8,border:`1px solid ${C.border}`,fontSize:13}}/>
+              <Legend wrapperStyle={{fontSize:12}}/>
               <Bar dataKey="cantidad" fill={C.primary} radius={[4,4,0,0]} name="Alumnos"/>
             </BarChart>
           </ResponsiveContainer>
@@ -878,14 +944,14 @@ function DashboardAdmin({ state }) {
         <Card style={{padding:"20px 24px"}}>
           <h3 style={{margin:"0 0 14px",fontSize:15,fontWeight:700,color:C.textMain}}>Resumen operacional</h3>
           {[
-            {txt:"Periodo activo",val:"2024-1",icon:"📅"},
-            {txt:"Grupos conformados",val:state.grupos.length,icon:"🏛"},
-            {txt:"Nómina mensual total",val:`$${sueldoTotal.toLocaleString("es-MX")} MXN`,icon:"💰"},
-            {txt:"Documentos pendientes",val:"0",icon:"📄"},
+            {txt:"Periodo de demostración",val:"2025-1",icon:"calendar"},
+            {txt:"Grupos conformados",val:state.grupos.length,icon:"building"},
+            {txt:"Nómina mensual total",val:new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN"}).format(sueldoTotal),icon:"banknote"},
+            {txt:"Documentos pendientes",val:"0",icon:"file"},
           ].map((item,i)=>(
             <div key={i} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"11px 0",borderBottom:i<3?`1px solid ${C.border}`:"none"}}>
               <div style={{display:"flex",gap:10,alignItems:"center"}}>
-                <span style={{fontSize:16}}>{item.icon}</span>
+                <AppIcon name={item.icon} size={16}/>
                 <span style={{fontSize:13,color:C.textMain}}>{item.txt}</span>
               </div>
               <span style={{fontSize:13,fontWeight:700,color:"#1B5495"}}>{item.val}</span>
@@ -909,29 +975,29 @@ function DashboardDocente({ state }) {
     <div style={{animation:"fadeIn 0.4s ease"}}>
       <SectionHeader title="Panel Docente" subtitle={`Bienvenido, ${state.user?.nombre}`}/>
       <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:16,marginBottom:24}}>
-        <StatCard label="Grupos a cargo"   value={gruposDoc.length}  icon="🏛" color={C.primary}  sub="Periodo 2024-1"/>
-        <StatCard label="Total de alumnos" value={totalAlumnos}       icon="👥" color="#1B5495"/>
-        <StatCard label="Horas asignadas"  value={docente.horas_asignadas||0} icon="⏱" color={C.accent} sub="por semana"/>
+        <StatCard label="Grupos a cargo"   value={gruposDoc.length}  icon="building" color={C.primary}  sub="Periodo 2025-1"/>
+        <StatCard label="Total de alumnos" value={totalAlumnos}       icon="users" color="#1B5495"/>
+        <StatCard label="Horas asignadas"  value={docente.horas_asignadas||0} icon="clock" color={C.accent} sub="por semana"/>
       </div>
       <div style={{display:"grid",gridTemplateColumns:"1.3fr 1fr",gap:16}}>
         <Card style={{padding:"20px 24px"}}>
-          <h3 style={{margin:"0 0 14px",fontSize:15,fontWeight:700,color:C.textMain}}>Mis grupos · Periodo 2024-1</h3>
+          <h3 style={{margin:"0 0 14px",fontSize:15,fontWeight:700,color:C.textMain}}>Mis grupos · Periodo 2025-1</h3>
           {gruposDoc.map(g=>(
             <div key={g.id} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"12px 0",borderBottom:`1px solid ${C.border}`}}>
               <div>
                 <div style={{fontSize:14,fontWeight:700,color:C.primary,fontFamily:"monospace"}}>{g.clave}</div>
                 <div style={{fontSize:13,color:C.textMuted,marginTop:2}}>
-                  {CARRERAS.find(c=>c.id===g.carrera_id)?.especialidad} · Sem. {g.semestre} · {(ALUMNOS_POR_GRUPO[g.id]||[]).length} alumnos
+                  {CARRERAS.find(c=>c.id===g.carrera_id)?.especialidad} · Sem. {g.semestre} · {pluralize((ALUMNOS_POR_GRUPO[g.id]||[]).length,"alumno","alumnos")}
                 </div>
               </div>
-              <Badge tipo="inscrito"/>
+              <Badge tipo="activo"/>
             </div>
           ))}
         </Card>
         <Card style={{padding:"20px 24px"}}>
           <h3 style={{margin:"0 0 14px",fontSize:15,fontWeight:700,color:C.textMain}}>Datos de nómina</h3>
           {[
-            {label:"Sueldo mensual",val:`$${(docente.sueldo||0).toLocaleString("es-MX")} MXN`},
+            {label:"Sueldo mensual",val:new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN"}).format(docente.sueldo||0)},
             {label:"Horas semanales",val:`${docente.horas_asignadas||0}h`},
             {label:"Especialidad",val:docente.especialidad||"—"},
             {label:"Clave docente",val:docente.clave||"—"},
@@ -960,13 +1026,13 @@ function DashboardAlumno({ state }) {
     <div style={{animation:"fadeIn 0.4s ease"}}>
       <SectionHeader title="Mi Panel" subtitle={`${state.user?.nombre} · Matemáticas · 3er Semestre`}/>
       <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:16,marginBottom:24}}>
-        <StatCard label="Materias en curso"   value={enCurso.length}     icon="📚" color={C.primary}/>
-        <StatCard label="Materias acreditadas" value={acreditadas.length} icon="✅" color={C.success} sub={`${acreditadas.reduce((s,k)=>s+k.creditos,0)} créditos`}/>
-        <StatCard label="Promedio general"    value={promedio}            icon="📊" color="#1B5495"/>
+        <StatCard label="Materias en curso"   value={enCurso.length}     icon="book" color={C.primary}/>
+        <StatCard label="Materias acreditadas" value={acreditadas.length} icon="checkCircle" color={C.success} sub={`${acreditadas.reduce((s,k)=>s+k.creditos,0)} créditos`}/>
+        <StatCard label="Promedio general"    value={promedio}            icon="chart" color="#1B5495"/>
       </div>
       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16}}>
         <Card style={{padding:"20px 24px",borderLeft:`4px solid ${C.primary}`}}>
-          <h3 style={{margin:"0 0 12px",fontSize:14,fontWeight:700,color:C.textMain}}>📌 Avisos importantes</h3>
+          <h3 style={{margin:"0 0 12px",fontSize:14,fontWeight:700,color:C.textMain,display:"flex",alignItems:"center",gap:8}}><AppIcon name="pin" size={16}/> Avisos importantes</h3>
           {AVISOS_MOCK.slice(0,3).map((av,i)=>(
             <div key={av.id} style={{display:"flex",gap:8,alignItems:"flex-start",padding:"8px 0",borderBottom:i<2?`1px solid ${C.border}`:"none"}}>
               <span style={{fontSize:14}}>{av.icon}</span>
@@ -978,10 +1044,10 @@ function DashboardAlumno({ state }) {
           ))}
         </Card>
         <Card style={{padding:"20px 24px"}}>
-          <h3 style={{margin:"0 0 12px",fontSize:14,fontWeight:700,color:C.textMain}}>💳 Estado de cuenta</h3>
+          <h3 style={{margin:"0 0 12px",fontSize:14,fontWeight:700,color:C.textMain,display:"flex",alignItems:"center",gap:8}}><AppIcon name="creditCard" size={16}/> Estado de cuenta</h3>
           {[
             {label:"Matrícula",val:alumno.matricula},
-            {label:"Pagos al día",val:alumno.pagos_al_dia?"✅ Sí":"❌ Pendientes"},
+            {label:"Pagos al día",val:alumno.pagos_al_dia?"Sí":"Pendientes"},
             {label:"Beca asignada",val:alumno.beca>0?`$${alumno.beca.toLocaleString("es-MX")} MXN`:"Sin beca"},
             {label:"Estatus",val:alumno.estatus},
           ].map((r,i)=>(
@@ -1018,6 +1084,8 @@ function AlumnosPage() {
   const [form,setForm]      = useState(emptyForm);
   const [errors,setErrors]  = useState({});
   const [saving,setSaving]  = useState(false);
+  const [alumnoSel, setAlumnoSel] = useState(null);
+  const [modalFicha, setModalFicha] = useState(false);
 
   const filtered = useMemo(()=>state.alumnos.filter(a=>{
     const t=search.toLowerCase();
@@ -1057,8 +1125,8 @@ function AlumnosPage() {
 
     const token = localStorage.getItem("auth");
     const url   = editing
-      ? `http://localhost:3000/api/alumnos/${editing.id}`
-      : "http://localhost:3000/api/alumnos";
+      ? `http://localhost:3001/api/alumnos/${editing.id}`
+      : "http://localhost:3001/api/alumnos";
 
     let resp;
     try {
@@ -1127,7 +1195,7 @@ function AlumnosPage() {
 
   return (
     <div>
-      <SectionHeader title="Expedientes de Alumnos" subtitle={`${state.alumnos.length} alumnos registrados`}
+      <SectionHeader title="Expedientes de Alumnos" subtitle={`${pluralize(state.alumnos.length,"alumno","alumnos")} registrado${state.alumnos.length === 1 ? "" : "s"}`}
         action={<Btn variant="accent" icon="+" onClick={openNew}>Registrar alumno</Btn>}/>
       <Card style={{padding:"14px 18px",marginBottom:16}}>
         <div style={{display:"flex",gap:12,alignItems:"flex-end",flexWrap:"wrap"}}>
@@ -1143,7 +1211,7 @@ function AlumnosPage() {
           {(search||fCar||fSem) && <Btn variant="ghost" size="sm" onClick={()=>{setSearch("");setFCar("");setFSem("");}}>Limpiar</Btn>}
         </div>
       </Card>
-      <Card><DataTable columns={cols} rows={filtered} onEdit={openEdit}/></Card>
+      <Card><DataTable columns={cols} rows={filtered} onEdit={openEdit} onRowClick={(row) => { setAlumnoSel(row); setModalFicha(true); }} /></Card>
       <Modal title={editing?"Editar alumno":"Registrar alumno"} open={modal} onClose={()=>setModal(false)} width={600}>
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:12,marginBottom:12}}>
           <Inp label="Nombre(s)"       value={form.nombre}      onChange={e=>setForm({...form,nombre:e.target.value})}      required error={errors.nombre}/>
@@ -1167,6 +1235,13 @@ function AlumnosPage() {
         </label>
         <ModalFooter onCancel={()=>setModal(false)} onConfirm={save} loading={saving} confirmLabel={editing?"Guardar cambios":"Registrar alumno"}/>
       </Modal>
+
+      {/* Modal ficha individual */}
+      <ModalFichaAlumno
+        alumno={alumnoSel}
+        open={modalFicha}
+        onClose={() => { setModalFicha(false); setAlumnoSel(null); }}
+      />
     </div>
   );
 }
@@ -1205,8 +1280,8 @@ function DocentesPage() {
 
     const token = localStorage.getItem("auth");
     const url   = editing
-      ? `http://localhost:3000/api/docentes/${editing.id}`
-      : "http://localhost:3000/api/docentes";
+      ? `http://localhost:3001/api/docentes/${editing.id}`
+      : "http://localhost:3001/api/docentes";
 
     let resp;
     try {
@@ -1263,16 +1338,16 @@ function DocentesPage() {
     setModal(false);
   };
 
-  const sueldoTotal = state.docentes.reduce((s,d)=>s+(d.sueldo||0),0);
+  const sueldoTotal = state.docentes.reduce((s, d) => s + Number(d.sueldo || 0), 0);
 
   return (
     <div>
       <SectionHeader title="Docentes y Nómina" subtitle={`${state.docentes.length} docentes registrados`}
         action={<Btn variant="accent" icon="+" onClick={openNew}>Registrar docente</Btn>}/>
       <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:16,marginBottom:24}}>
-        <StatCard label="Total docentes"   value={state.docentes.length}                                      icon="🧑‍🏫" color={C.primary}/>
-        <StatCard label="Horas totales"    value={state.docentes.reduce((s,d)=>s+(d.horas_asignadas||0),0)}   icon="⏱"  color="#1B5495" sub="por semana"/>
-        <StatCard label="Nómina mensual"   value={`$${sueldoTotal.toLocaleString("es-MX")}`}                  icon="💰"  color={C.success}/>
+        <StatCard label="Total docentes"   value={state.docentes.length}                                      icon="teacher" color={C.primary}/>
+        <StatCard label="Horas totales"    value={state.docentes.reduce((s,d)=>s+(d.horas_asignadas||0),0)}   icon="clock"  color="#1B5495" sub="por semana"/>
+        <StatCard label="Nómina mensual"   value={new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN"}).format(sueldoTotal)}                  icon="banknote"  color={C.success}/>
       </div>
       <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:16,marginBottom:24}}>
         {state.docentes.map(d=>(
@@ -1286,7 +1361,7 @@ function DocentesPage() {
             </div>
             <div style={{fontSize:13,color:C.textSub,marginBottom:4}}><b>Especialidad:</b> {d.especialidad}</div>
             <div style={{fontSize:13,color:C.textSub,marginBottom:4}}><b>Horas:</b> {d.horas_asignadas}h/sem</div>
-            <div style={{fontSize:13,color:C.textSub,marginBottom:12}}><b>Sueldo:</b> ${(d.sueldo||0).toLocaleString("es-MX")} MXN/mes</div>
+            <div style={{fontSize:13,color:C.textSub,marginBottom:12}}><b>Sueldo:</b> {new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN"}).format(d.sueldo||0)}/mes</div>
             <div style={{display:"flex",gap:8}}>
               <Badge tipo="docente"/>
               <button onClick={()=>openEdit(d)} style={{background:"transparent",border:`1.5px solid ${C.primary}`,color:C.primary,borderRadius:5,padding:"4px 12px",fontSize:12,cursor:"pointer",fontWeight:600}}>Editar</button>
@@ -1330,7 +1405,7 @@ function CarrerasPage() {
         <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:16}}>
           {CARRERAS.map((c,i)=>(
             <Card key={c.id} style={{padding:"22px 24px",cursor:"pointer",borderTop:`3px solid ${C.primary}`,transition:"box-shadow 0.15s"}} onClick={()=>setSel(c.id)}>
-              <div style={{fontSize:24,marginBottom:10}}>{["📐","📖","🌎","🧬","🇬🇧"][i]}</div>
+              <div style={{marginBottom:10,color:C.primary}}><AppIcon name={["flask","book","globe","dna","graduation"][i]} size={24}/></div>
               <div style={{fontSize:15,fontWeight:700,color:C.textMain,marginBottom:4}}>{c.especialidad}</div>
               <div style={{fontSize:13,color:C.textMuted,marginBottom:12}}>Plan {c.plan} · {c.semestres} semestres</div>
               <div style={{fontSize:13,color:C.textSub,marginBottom:14}}>{Object.values(MATERIAS_MAP[c.id]||{}).flat().length} materias en el plan</div>
@@ -1382,7 +1457,7 @@ function GruposPage() {
   const { state, dispatch } = useContext(AppCtx);
   const toast = useToast();
   const [modal,setModal] = useState(false);
-  const [form,setForm]   = useState({clave:"",carrera_id:"1",semestre:"1",docente_id:"1",periodo:"2024-1",cupo:"35"});
+  const [form,setForm]   = useState({clave:"",carrera_id:"1",semestre:"1",docente_id:"1",periodo:"2025-1",cupo:"35"});
 
   const save = () => {
     if (!form.clave.trim()) { toast("Ingresa la clave del grupo","error"); return; }
@@ -1402,14 +1477,14 @@ function GruposPage() {
           {key:"semestre",   label:"Semestre",     render:v=>`${v}°`},
           {key:"docente_id", label:"Docente",      render:v=>state.docentes.find(d=>d.id===v)?.nombre||"—"},
           {key:"periodo",    label:"Periodo"},
-          {key:"cupo",       label:"Cupo",         render:v=>`${v} alumnos`},
+          {key:"cupo",       label:"Cupo",         render:v=>pluralize(v,"alumno","alumnos")},
         ]} rows={state.grupos}/>
       </Card>
       <Modal title="Crear grupo" open={modal} onClose={()=>setModal(false)}>
         <div style={{display:"flex",flexDirection:"column",gap:14}}>
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}}>
             <Inp label="Clave del grupo" value={form.clave} onChange={e=>setForm({...form,clave:e.target.value})} placeholder="MAT-3A" required/>
-            <Sel label="Periodo" value={form.periodo} onChange={e=>setForm({...form,periodo:e.target.value})} options={["2024-1","2024-2","2025-1"].map(p=>({value:p,label:p}))}/>
+            <Sel label="Periodo" value={form.periodo} onChange={e=>setForm({...form,periodo:e.target.value})} options={["2025-1","2025-2","2026-1"].map(p=>({value:p,label:p}))}/>
           </div>
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}}>
             <Sel label="Especialidad" value={form.carrera_id} onChange={e=>setForm({...form,carrera_id:e.target.value})} options={CARRERAS.map(c=>({value:String(c.id),label:c.especialidad}))} required/>
@@ -1432,7 +1507,7 @@ function InscripcionesPage() {
   const toast = useToast();
   const [step,setStep]   = useState(1);
   const [alumnoId,setAl] = useState("");
-  const [periodo,setPer] = useState("2024-1");
+  const [periodo,setPer] = useState("2025-1");
   const [materias,setMat]= useState([]);
   const [sel,setSel]     = useState([]);
   const [loading,setLoad]= useState(false);
@@ -1459,7 +1534,7 @@ function InscripcionesPage() {
 
   if (done) return (
     <div style={{textAlign:"center",padding:"60px 24px",animation:"fadeIn 0.4s ease"}}>
-      <div style={{fontSize:52,marginBottom:16}}>✅</div>
+      <div style={{marginBottom:16,color:C.success}}><AppIcon name="checkCircle" size={48}/></div>
       <h2 style={{color:C.textMain,margin:"0 0 8px"}}>Inscripción completada</h2>
       <p style={{color:C.textMuted,margin:"0 0 24px"}}>{sel.length} materias inscritas para {alumno?.nombre}</p>
       <Btn variant="accent" onClick={reset}>Nueva inscripción</Btn>
@@ -1488,7 +1563,7 @@ function InscripcionesPage() {
             <Sel label="Seleccionar alumno *" value={alumnoId} onChange={e=>setAl(e.target.value)}
               options={[{value:"",label:"— Selecciona un alumno —"},...state.alumnos.map(a=>({value:String(a.id),label:`${a.nombre} · ${a.matricula} · ${CARRERAS.find(c=>c.id===a.carrera_id)?.especialidad} · ${a.semestre}°`}))]}/>
             <Sel label="Periodo escolar" value={periodo} onChange={e=>setPer(e.target.value)}
-              options={[{value:"2024-1",label:"2024-1 (Ene–Jun 2024)"},{value:"2024-2",label:"2024-2 (Ago–Dic 2024)"},{value:"2025-1",label:"2025-1 (Ene–Jun 2025)"}]}/>
+              options={[{value:"2025-1",label:"2025-1 (Ene–Jun 2025)"},{value:"2025-2",label:"2025-2 (Ago–Dic 2025)"},{value:"2026-1",label:"2026-1 (Ene–Jun 2026)"}]}/>
             {alumno && (
               <div style={{padding:"12px 16px",background:"#ebf3ff",borderRadius:8,border:`1px solid ${C.primary}22`}}>
                 <p style={{margin:0,fontSize:13,fontWeight:700,color:C.primary}}>{alumno.nombre}</p>
@@ -1548,24 +1623,42 @@ function CalificacionesAdmin() {
   const { state } = useContext(AppCtx);
   return (
     <div>
-      <SectionHeader title="Calificaciones" subtitle="Estado de calificaciones por grupo"/>
+      <SectionHeader title="Calificaciones" subtitle="Distribución de ejemplo y ocupación por grupo"/>
+      <Card style={{padding:"20px 24px",marginBottom:16}}>
+        <h3 style={{margin:"0 0 4px",fontSize:15,fontWeight:700,color:C.textMain}}>Distribución por rango</h3>
+        <p style={{margin:"0 0 16px",fontSize:12,color:C.textMuted}}>Muestra de demostración; aún no representa registros capturados por grupo.</p>
+        <ResponsiveContainer width="100%" height={220}>
+          <BarChart data={GRAFICA_CALIFICACIONES}>
+            <XAxis dataKey="rango" tick={{fontSize:12,fill:C.textMuted}} axisLine={false} tickLine={false}/>
+            <YAxis tick={{fontSize:12,fill:C.textMuted}} axisLine={false} tickLine={false} allowDecimals={false}/>
+            <Tooltip contentStyle={{borderRadius:8,border:`1px solid ${C.border}`,fontSize:13}} formatter={value=>[value,"Estudiantes"]}/>
+            <Legend wrapperStyle={{fontSize:12}}/>
+            <Bar dataKey="cantidad" fill={C.primary} radius={[4,4,0,0]} name="Estudiantes"/>
+          </BarChart>
+        </ResponsiveContainer>
+      </Card>
+      <SectionHeader title="Ocupación por grupo" subtitle="Inscripciones actuales respecto al cupo máximo"/>
       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16}}>
         {state.grupos.map(g=>{
           const carrera=CARRERAS.find(c=>c.id===g.carrera_id);
           const docente=state.docentes.find(d=>d.id===g.docente_id);
           const ags=ALUMNOS_POR_GRUPO[g.id]||[];
+          const ocupacion = g.cupo > 0 ? Math.min((ags.length / g.cupo) * 100, 100) : 0;
           return (
             <Card key={g.id} style={{padding:"20px 22px"}}>
               <div style={{display:"flex",justifyContent:"space-between",marginBottom:12}}>
                 <span style={{fontFamily:"monospace",fontSize:16,fontWeight:800,color:C.primary}}>{g.clave}</span>
-                <Badge tipo="inscrito"/>
+                <Badge tipo="activo"/>
               </div>
               <div style={{fontSize:13,color:C.textSub,marginBottom:2}}>{carrera?.especialidad} · Semestre {g.semestre}</div>
               <div style={{fontSize:13,color:C.textMuted,marginBottom:12}}>{docente?.nombre}</div>
-              <div style={{height:6,background:C.border,borderRadius:3,marginBottom:4}}>
-                <div style={{height:6,width:ags.length>0?"40%":"0%",background:"#1B5495",borderRadius:3}}/>
+              <div style={{height:8,background:C.border,borderRadius:4,marginBottom:6,overflow:"hidden"}}>
+                <div style={{height:"100%",width:`${ocupacion}%`,background:C.primary,borderRadius:4,transition:"width 0.2s ease"}}/>
               </div>
-              <div style={{fontSize:12,color:C.textMuted}}>{ags.length} alumnos inscritos</div>
+              <div style={{display:"flex",justifyContent:"space-between",fontSize:12,color:C.textMuted}}>
+                <span>{ags.length} {ags.length === 1 ? "estudiante inscrito" : "estudiantes inscritos"}</span>
+                <span>{g.cupo ? `${Math.round(ocupacion)}% del cupo` : "Cupo no definido"}</span>
+              </div>
             </Card>
           );
         })}
@@ -1626,12 +1719,12 @@ function CalificacionesDocente() {
             <Sel label="Seleccionar grupo" value={String(grupoId)} onChange={e=>setGrupoId(Number(e.target.value))}
               options={misGrupos.map(g=>({value:String(g.id),label:`${g.clave} — ${CARRERAS.find(c=>c.id===g.carrera_id)?.especialidad} ${g.semestre}° · ${g.periodo}`}))}/>
           </div>
-          {grupoActual && <div style={{fontSize:13,color:C.textMuted}}>{CARRERAS.find(c=>c.id===grupoActual.carrera_id)?.especialidad} · Semestre {grupoActual.semestre} · <strong style={{color:C.textMain}}>{alumnos.length} alumnos</strong></div>}
+          {grupoActual && <div style={{fontSize:13,color:C.textMuted}}>{CARRERAS.find(c=>c.id===grupoActual.carrera_id)?.especialidad} · Semestre {grupoActual.semestre} · <strong style={{color:C.textMain}}>{pluralize(alumnos.length,"alumno","alumnos")}</strong></div>}
         </div>
       </Card>
       <div style={{display:"flex",borderBottom:`1px solid ${C.border}`,marginBottom:16}}>
-        <button style={tabBtnStyle("cals")}  onClick={()=>setTab("cals")}>📊 Calificaciones</button>
-        <button style={tabBtnStyle("asist")} onClick={()=>setTab("asist")}>📅 Asistencias</button>
+        <button style={tabBtnStyle("cals")} onClick={()=>setTab("cals")}><AppIcon name="chart" size={16}/> Calificaciones</button>
+        <button style={tabBtnStyle("asist")} onClick={()=>setTab("asist")}><AppIcon name="calendar" size={16}/> Asistencias</button>
       </div>
 
       {tab==="cals" && (
@@ -1679,7 +1772,7 @@ function CalificacionesDocente() {
             </tbody>
           </table>
           <div style={{padding:"14px 20px",borderTop:`1px solid ${C.border}`,textAlign:"right",background:C.surfaceAlt}}>
-            <Btn variant="accent" onClick={handleSave} disabled={saving}>{saving?"Guardando...":"💾 Guardar calificaciones"}</Btn>
+            <Btn variant="accent" onClick={handleSave} disabled={saving}>{saving?"Guardando...":<><AppIcon name="save" size={15}/> Guardar calificaciones</>}</Btn>
           </div>
         </Card>
       )}
@@ -1746,7 +1839,7 @@ function CalificacionesDocente() {
               </tbody>
             </table>
             <div style={{padding:"14px 20px",borderTop:`1px solid ${C.border}`,background:C.surfaceAlt,textAlign:"right"}}>
-              <Btn variant="accent" onClick={()=>{ toast("Asistencias guardadas"); }}>💾 Guardar asistencias</Btn>
+              <Btn variant="accent" onClick={()=>{ toast("Asistencias guardadas"); }}><AppIcon name="save" size={15}/> Guardar asistencias</Btn>
             </div>
           </Card>
         </div>
@@ -1803,9 +1896,9 @@ function MisGrupos() {
         </div>
       </div>
       <div style={{display:"flex",borderBottom:`1px solid ${C.border}`,marginBottom:16}}>
-        {tabB("alumnos","👥 Lista de alumnos")}
-        {tabB("calificaciones","📊 Calificaciones")}
-        {tabB("asistencias","📅 Asistencias")}
+        {tabB("alumnos",<><AppIcon name="users" size={16}/> Lista de alumnos</>)}
+        {tabB("calificaciones",<><AppIcon name="chart" size={16}/> Calificaciones</>)}
+        {tabB("asistencias",<><AppIcon name="calendar" size={16}/> Asistencias</>)}
       </div>
 
       {subTab==="alumnos" && (
@@ -1865,7 +1958,7 @@ function MisGrupos() {
             </tbody>
           </table>
           <div style={{padding:"14px 20px",borderTop:`1px solid ${C.border}`,background:C.surfaceAlt,textAlign:"right"}}>
-            <Btn variant="accent" onClick={async()=>{setSav(true);await new Promise(r=>setTimeout(r,700));toast("Calificaciones guardadas");setSav(false);}}>{saving?"Guardando...":"💾 Guardar"}</Btn>
+            <Btn variant="accent" onClick={async()=>{setSav(true);await new Promise(r=>setTimeout(r,700));toast("Calificaciones guardadas");setSav(false);}}>{saving?"Guardando...":<><AppIcon name="save" size={15}/> Guardar</>}</Btn>
           </div>
         </Card>
       )}
@@ -1932,7 +2025,7 @@ function MisGrupos() {
               </tbody>
             </table>
             <div style={{padding:"14px 20px",borderTop:`1px solid ${C.border}`,background:C.surfaceAlt,textAlign:"right"}}>
-              <Btn variant="accent" onClick={()=>toast("Asistencias guardadas")}>💾 Guardar asistencias</Btn>
+              <Btn variant="accent" onClick={()=>toast("Asistencias guardadas")}><AppIcon name="save" size={15}/> Guardar asistencias</Btn>
             </div>
           </Card>
         </div>
@@ -1942,7 +2035,7 @@ function MisGrupos() {
 
   return (
     <div>
-      <SectionHeader title="Mis Grupos" subtitle="Periodo 2024-1"/>
+      <SectionHeader title="Mis Grupos" subtitle="Periodo 2025-1"/>
       {misGrupos.length===0 ? (
         <div style={{textAlign:"center",padding:"40px",color:C.textMuted}}>Sin grupos asignados en este periodo</div>
       ) : (
@@ -1952,7 +2045,7 @@ function MisGrupos() {
               <div style={{fontSize:20,fontWeight:800,color:C.primary,marginBottom:8,fontFamily:"monospace"}}>{g.clave}</div>
               <div style={{fontSize:13,color:C.textSub,marginBottom:2}}>{CARRERAS.find(c=>c.id===g.carrera_id)?.especialidad}</div>
               <div style={{fontSize:13,color:C.textMuted,marginBottom:14}}>Semestre {g.semestre} · {g.periodo}</div>
-              <div style={{fontSize:13,color:C.textMuted,marginBottom:14}}>{(ALUMNOS_POR_GRUPO[g.id]||[]).length} alumnos inscritos</div>
+              <div style={{fontSize:13,color:C.textMuted,marginBottom:14}}>{pluralize((ALUMNOS_POR_GRUPO[g.id]||[]).length,"alumno","alumnos")} inscritos</div>
               <Btn variant="outline" size="sm">Ver grupo →</Btn>
             </Card>
           ))}
@@ -1970,7 +2063,7 @@ function HorarioPage({ user }) {
   const colores = { comun:"#1B5495", especialidad:C.primary, practica:C.success };
   return (
     <div>
-      <SectionHeader title="Mi Horario" subtitle="Semestre 3 · Periodo 2024-1"/>
+      <SectionHeader title="Mi Horario" subtitle="Semestre 3 · Periodo 2025-1"/>
       <div style={{display:"grid",gridTemplateColumns:"repeat(5,1fr)",gap:10}}>
         {DIAS.map(dia=>{
           const clasesHoy = HORARIO_MOCK.filter(h=>h.dia===dia);
@@ -1984,7 +2077,7 @@ function HorarioPage({ user }) {
                   <div key={i} style={{padding:"12px 12px",borderRadius:8,background:colores[c.tipo]+"14",border:`1.5px solid ${colores[c.tipo]}30`,borderLeft:`4px solid ${colores[c.tipo]}`}}>
                     <div style={{fontSize:11,color:colores[c.tipo],fontWeight:700,marginBottom:4}}>{c.hora}</div>
                     <div style={{fontSize:12,fontWeight:600,color:C.textMain,lineHeight:1.4,marginBottom:4}}>{c.materia}</div>
-                    <div style={{fontSize:11,color:C.textMuted}}>🏫 {c.aula}</div>
+                    <div style={{fontSize:11,color:C.textMuted,display:"flex",alignItems:"center",gap:4}}><AppIcon name="building" size={13}/>{c.aula}</div>
                   </div>
                 ))}
               </div>
@@ -2011,7 +2104,7 @@ function MisMateriasPage() {
   const inscripciones = KARDEX_MOCK.filter(k=>k.resultado==="EN CURSO");
   return (
     <div>
-      <SectionHeader title="Mis Materias" subtitle="Semestre 3 · Periodo 2024-1"/>
+      <SectionHeader title="Mis Materias" subtitle="Semestre 3 · Periodo 2025-1"/>
       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16}}>
         {inscripciones.map((m,i)=>(
           <Card key={i} style={{padding:"20px 22px",borderLeft:`4px solid ${m.tipo==="comun"?"#1B5495":m.tipo==="especialidad"?C.primary:C.success}`}}>
@@ -2045,10 +2138,10 @@ function KardexPage() {
     <div>
       <SectionHeader title="Kardex Académico" subtitle="Lic. en Educación Secundaria · Matemáticas · Plan 2022"/>
       <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:16,marginBottom:24}}>
-        <StatCard label="Promedio general"    value={promedio}                                       icon="📊" color={C.primary}/>
-        <StatCard label="Materias acreditadas" value={acreditadas.length}                             icon="✅" color={C.success}/>
-        <StatCard label="Créditos acreditados" value={`${credAcr.toFixed(0)}/${credTotal.toFixed(0)}`} icon="🎓" color="#1B5495"/>
-        <StatCard label="Semestre actual"      value="3°"                                             icon="📅" color={T.mustard} sub="Periodo 2024-1"/>
+        <StatCard label="Promedio general"    value={promedio}                                       icon="chart" color={C.primary}/>
+        <StatCard label="Materias acreditadas" value={acreditadas.length}                             icon="checkCircle" color={C.success}/>
+        <StatCard label="Créditos acreditados" value={`${credAcr.toFixed(0)}/${credTotal.toFixed(0)}`} icon="graduation" color="#1B5495"/>
+        <StatCard label="Semestre actual"      value="3°"                                             icon="calendar" color={T.mustard} sub="Periodo 2025-1"/>
       </div>
       {sems.map(sem=>{
         const mat=KARDEX_MOCK.filter(k=>k.semestre===sem);
@@ -2121,14 +2214,14 @@ function PagosPage({ user }) {
     <div>
       <SectionHeader title="Pagos y Becas" subtitle="Estado de cuenta y apoyos asignados"/>
       <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:16,marginBottom:24}}>
-        <StatCard label="Estado de pagos" value={alumno.pagos_al_dia?"Al día":"Pendiente"} icon={alumno.pagos_al_dia?"✅":"⚠"} color={alumno.pagos_al_dia?C.success:C.danger}/>
-        <StatCard label="Beca asignada"   value={alumno.beca>0?`$${alumno.beca.toLocaleString("es-MX")}`:"Sin beca"} icon="🎓" color="#1B5495"/>
-        <StatCard label="Total pagado"    value={`$${HISTORIAL.filter(h=>h.estatus==="pagado").reduce((s,h)=>s+h.monto,0).toLocaleString("es-MX")}`} icon="💳" color={C.primary}/>
+        <StatCard label="Estado de pagos" value={alumno.pagos_al_dia?"Al día":"Pendiente"} icon={alumno.pagos_al_dia?"checkCircle":"alert"} color={alumno.pagos_al_dia?C.success:C.danger}/>
+        <StatCard label="Beca asignada"   value={alumno.beca>0?`$${alumno.beca.toLocaleString("es-MX")}`:"Sin beca"} icon="graduation" color="#1B5495"/>
+        <StatCard label="Total pagado"    value={`$${HISTORIAL.filter(h=>h.estatus==="pagado").reduce((s,h)=>s+h.monto,0).toLocaleString("es-MX")}`} icon="creditCard" color={C.primary}/>
       </div>
       {alumno.beca>0 && (
         <Card style={{padding:"20px 24px",background:C.successBg,borderLeft:`4px solid ${C.success}`,marginBottom:16}}>
-          <h3 style={{margin:"0 0 8px",fontSize:14,fontWeight:700,color:C.success}}>🎓 Beca activa — Beca Benito Juárez</h3>
-          <p style={{margin:0,fontSize:14,color:C.textSub}}>Monto: <strong>${alumno.beca.toLocaleString("es-MX")} MXN</strong> · Ciclo escolar 2024</p>
+          <h3 style={{margin:"0 0 8px",fontSize:14,fontWeight:700,color:C.success,display:"flex",alignItems:"center",gap:8}}><AppIcon name="graduation" size={16}/> Beca activa — Beca Benito Juárez</h3>
+          <p style={{margin:0,fontSize:14,color:C.textSub}}>Monto: <strong>${alumno.beca.toLocaleString("es-MX")} MXN</strong> · Ciclo escolar 2024-2025</p>
         </Card>
       )}
       <Card>
@@ -2161,7 +2254,7 @@ function HorarioDocente() {
   ];
   return (
     <div>
-      <SectionHeader title="Mi Horario" subtitle="Periodo 2024-1"/>
+      <SectionHeader title="Mi Horario" subtitle="Periodo 2025-1"/>
       <div style={{display:"grid",gridTemplateColumns:"repeat(5,1fr)",gap:10}}>
         {DIAS.map(dia=>{
           const clases=HORARIO_DOC.filter(h=>h.dia===dia);
@@ -2175,7 +2268,7 @@ function HorarioDocente() {
                   <div key={i} style={{padding:"12px 12px",borderRadius:8,background:"rgba(0,31,63,0.07)",border:`1.5px solid ${C.primary}30`,borderLeft:`4px solid ${C.primary}`}}>
                     <div style={{fontSize:11,color:C.primary,fontWeight:700,marginBottom:4}}>{c.hora}</div>
                     <div style={{fontSize:13,fontWeight:700,color:C.textMain,marginBottom:4,fontFamily:"monospace"}}>{c.grupo}</div>
-                    <div style={{fontSize:11,color:C.textMuted}}>🏫 {c.aula}</div>
+                    <div style={{fontSize:11,color:C.textMuted,display:"flex",alignItems:"center",gap:4}}><AppIcon name="building" size={13}/>{c.aula}</div>
                   </div>
                 ))}
               </div>
@@ -2213,7 +2306,7 @@ function renderPage(page, state) {
   const rolesDelUsuario = rolesPermitidos[state.user?.rol] || [];
 
   if (!rolesDelUsuario.includes(page)) {
-    console.warn(`❌ Acceso denegado: usuario ${state.user?.rol} intentó acceder a ${page}`);
+    console.warn(`Acceso denegado: usuario ${state.user?.rol} intentó acceder a ${page}`);
     // Redirigir a dashboard si intenta acceder a una página no permitida
     return <Dashboard state={state}/>;
   }
@@ -2235,9 +2328,9 @@ function renderPage(page, state) {
     
     // Admin
     case "alumnos":             return <AlumnosPage/>;
-    case "docentes":            return <DocentesPage/>;
+    case "docentes":            return <DocentesPageFase1/>;
     case "carreras":            return <CarrerasPage/>;
-    case "grupos":              return <GruposPage/>;
+    case "grupos":              return <GruposPageFase1/>;
     case "inscripciones":       return <InscripcionesPage/>;
     case "calificaciones-admin":return <CalificacionesAdmin/>;
     
@@ -2249,14 +2342,1196 @@ function renderPage(page, state) {
 }
 
 // ============================================================
+// HELPER: llamada autenticada al backend
+// ────────────────────────────────────────────────────────────
+function apiCall(method, path, body = null) {
+  const token = localStorage.getItem('token') || localStorage.getItem('auth') || '';
+  const opts = {
+    method,
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+  };
+  if (body) opts.body = JSON.stringify(body);
+  return fetch(`http://localhost:3001/api${path}`, opts);
+}
+
+// ============================================================
+//  1. ModalAsistencia
+//     Abre desde "Ver Grupo" en la card de docente.
+//     Carga alumnos del grupo, permite marcar estado y guarda
+//     via POST /api/asistencia
+// ============================================================
+function ModalAsistencia({ grupoId, grupoClave, open, onClose }) {
+  const toast = useToast();
+  const [fecha, setFecha]         = useState(new Date().toISOString().split('T')[0]);
+  const [alumnos, setAlumnos]     = useState([]);
+  const [loading, setLoading]     = useState(false);
+  const [saving, setSaving]       = useState(false);
+  const [estados, setEstados]     = useState({});   // { alumno_id: estado }
+
+  // ── Carga alumnos al abrir o al cambiar fecha ─────────────
+  useEffect(() => {
+    if (!open || !grupoId) return;
+    let cancelled = false;
+    setLoading(true);
+
+    const cargar = async () => {
+      try {
+        const resp = await apiCall('GET', `/asistencia/${grupoId}/${fecha}`);
+        if (resp.ok) {
+          const data = await resp.json();
+          if (!cancelled) {
+            setAlumnos(data.alumnos);
+            const init = {};
+            data.alumnos.forEach(a => {
+              init[a.alumno_id] = a.estado === 'sin_registro' ? 'presente' : a.estado;
+            });
+            setEstados(init);
+          }
+        } else {
+          // Backend no disponible → usar datos mock
+          const mock = (ALUMNOS_POR_GRUPO[grupoId] || []).map(a => ({
+            alumno_id: a.id,
+            nombre:    a.nombre,
+            matricula: a.matricula,
+            estado:    'presente',
+          }));
+          if (!cancelled) {
+            setAlumnos(mock);
+            const init = {};
+            mock.forEach(a => { init[a.alumno_id] = 'presente'; });
+            setEstados(init);
+          }
+        }
+      } catch {
+        // Fallback mock
+        const mock = (ALUMNOS_POR_GRUPO[grupoId] || []).map(a => ({
+          alumno_id: a.id,
+          nombre:    a.nombre,
+          matricula: a.matricula,
+          estado:    'presente',
+        }));
+        if (!cancelled) {
+          setAlumnos(mock);
+          const init = {};
+          mock.forEach(a => { init[a.alumno_id] = 'presente'; });
+          setEstados(init);
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+    cargar();
+    return () => { cancelled = true; };
+  }, [open, grupoId, fecha]);
+
+  // ── Marcar todos ──────────────────────────────────────────
+  const marcarTodos = (estado) => {
+    const next = {};
+    alumnos.forEach(a => { next[a.alumno_id] = estado; });
+    setEstados(next);
+  };
+
+  // ── Guardar ───────────────────────────────────────────────
+  const guardar = async () => {
+    setSaving(true);
+    const registros = alumnos.map(a => ({
+      alumno_id: a.alumno_id,
+      estado:    estados[a.alumno_id] || 'presente',
+    }));
+
+    try {
+      const resp = await apiCall('POST', '/asistencia', {
+        grupo_id: grupoId,
+        fecha,
+        registros,
+      });
+      if (resp.ok) {
+        toast('Asistencias guardadas correctamente');
+        onClose();
+      } else {
+        const err = await resp.json().catch(() => ({}));
+        toast(err.message || 'Error al guardar', 'error');
+      }
+    } catch {
+      // Modo demo sin backend
+      toast(`Asistencias del ${fecha} guardadas (demo)`, 'success');
+      onClose();
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  // ── Colores por estado ────────────────────────────────────
+  const OPCIONES = [
+    { v: 'presente',    l: '✓ Presente',    bg: C.successBg,  bd: C.successBd,  c: C.success },
+    { v: 'falta',       l: '✕ Falta',       bg: C.dangerBg,   bd: C.dangerBd,   c: C.danger  },
+    { v: 'justificada', l: 'Justificada',  bg: C.warningBg,  bd: C.warningBd,  c: C.warning },
+    { v: 'retardo',     l: 'Retardo',       bg: '#f0f4ff',    bd: '#93c5fd',     c: '#1d4ed8' },
+  ];
+
+  const conteo = (v) => Object.values(estados).filter(e => e === v).length;
+
+  if (!open) return null;
+
+  return (
+    <div
+      style={{
+        position: 'fixed', inset: 0,
+        background: 'rgba(0,15,31,0.62)', backdropFilter: 'blur(4px)',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        zIndex: 1100, padding: 16,
+      }}
+      onClick={e => e.target === e.currentTarget && onClose()}
+    >
+      <div style={{
+        background: C.surface, borderRadius: 14, width: 820, maxWidth: '97vw',
+        maxHeight: '92vh', display: 'flex', flexDirection: 'column',
+        boxShadow: '0 28px 72px rgba(0,0,0,0.35)',
+      }}>
+        {/* Header */}
+        <div style={{
+          background: `linear-gradient(135deg, ${C.primary}, #1B5495)`,
+          borderRadius: '14px 14px 0 0', padding: '16px 24px',
+          display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+        }}>
+          <div>
+            <div style={{ fontSize: 16, fontWeight: 800, color: '#fff' }}>
+              <AppIcon name="calendar" size={18}/> Pasar Asistencia — {grupoClave}
+            </div>
+            <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.65)', marginTop: 2 }}>
+              {pluralize(alumnos.length,"alumno","alumnos")} inscritos
+            </div>
+          </div>
+          <button onClick={onClose} style={{
+            background: 'rgba(255,255,255,0.15)', border: 'none', color: '#fff',
+            width: 30, height: 30, borderRadius: '50%', cursor: 'pointer',
+            fontSize: 18, display: 'flex', alignItems: 'center', justifyContent: 'center',
+          }}>×</button>
+        </div>
+
+        {/* Toolbar */}
+        <div style={{
+          padding: '14px 22px', borderBottom: `1px solid ${C.border}`,
+          display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'flex-end',
+          background: C.surfaceAlt,
+        }}>
+          <div>
+            <label style={{ fontSize: 11, fontWeight: 700, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: 4 }}>
+              Fecha de clase
+            </label>
+            <input
+              type="date" value={fecha} onChange={e => setFecha(e.target.value)}
+              style={{ padding: '8px 12px', border: `1.5px solid ${C.border}`, borderRadius: 7, fontSize: 14, fontFamily: 'inherit', color: C.textMain, background: C.white }}
+            />
+          </div>
+          <div style={{ display: 'flex', gap: 6 }}>
+            {OPCIONES.map(o => (
+              <button key={o.v} onClick={() => marcarTodos(o.v)} style={{
+                padding: '7px 12px', borderRadius: 6, cursor: 'pointer', fontSize: 12,
+                fontWeight: 600, fontFamily: 'inherit', background: o.bg,
+                border: `1px solid ${o.bd}`, color: o.c,
+              }}>
+                Todos {o.l}
+              </button>
+            ))}
+          </div>
+          {/* Conteo rápido */}
+          <div style={{ marginLeft: 'auto', display: 'flex', gap: 10 }}>
+            {OPCIONES.map(o => (
+              <div key={o.v} style={{ textAlign: 'center' }}>
+                <div style={{ fontSize: 18, fontWeight: 800, color: o.c }}>{conteo(o.v)}</div>
+                <div style={{ fontSize: 10, color: C.textMuted, textTransform: 'uppercase' }}>{o.v}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Lista */}
+        <div style={{ flex: 1, overflowY: 'auto', padding: '0 22px' }}>
+          {loading ? (
+            <div style={{ padding: 40, textAlign: 'center', color: C.textMuted }}>
+              <div style={{ width: 24, height: 24, border: `2px solid ${C.primary}`, borderTopColor: 'transparent', borderRadius: '50%', margin: '0 auto 10px', animation: 'spin 0.7s linear infinite' }} />
+              Cargando alumnos…
+            </div>
+          ) : alumnos.length === 0 ? (
+            <div style={{ padding: 40, textAlign: 'center', color: C.textMuted }}>Sin alumnos en este grupo.</div>
+          ) : alumnos.map((a, i) => {
+            const est = estados[a.alumno_id] || 'presente';
+            const opt = OPCIONES.find(o => o.v === est) || OPCIONES[0];
+            return (
+              <div key={a.alumno_id} style={{
+                display: 'flex', alignItems: 'center', gap: 14,
+                padding: '12px 0', borderBottom: `1px solid ${C.border}`,
+                background: i % 2 === 0 ? 'transparent' : C.surfaceAlt + '44',
+              }}>
+                <AvatarCircle nombre={a.nombre} />
+                <div style={{ flex: 1 }}>
+                  <div style={{ fontSize: 14, fontWeight: 600, color: C.textMain }}>{a.nombre}</div>
+                  <MatriculaBadge val={a.matricula} />
+                </div>
+                {/* Selector de estado */}
+                <div style={{ display: 'flex', gap: 5 }}>
+                  {OPCIONES.map(o => (
+                    <button key={o.v} onClick={() => setEstados({ ...estados, [a.alumno_id]: o.v })}
+                      style={{
+                        padding: '6px 12px', borderRadius: 6, cursor: 'pointer',
+                        fontSize: 12, fontWeight: 700, fontFamily: 'inherit',
+                        background: est === o.v ? o.bg : 'transparent',
+                        border: `1.5px solid ${est === o.v ? o.bd : C.border}`,
+                        color: est === o.v ? o.c : C.textMuted,
+                        transform: est === o.v ? 'scale(1.06)' : 'none',
+                        transition: 'all 0.12s',
+                      }}>
+                      {o.l}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Footer */}
+        <div style={{
+          padding: '14px 22px', borderTop: `1px solid ${C.border}`,
+          display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+          background: C.surfaceAlt,
+        }}>
+          <span style={{ fontSize: 13, color: C.textMuted }}>
+            {fecha} · {pluralize(alumnos.length,"alumno","alumnos")}
+          </span>
+          <div style={{ display: 'flex', gap: 8 }}>
+            <Btn variant="ghost" onClick={onClose}>Cancelar</Btn>
+            <Btn variant="accent" onClick={guardar} disabled={saving || loading}>
+              {saving ? 'Guardando…' : <><AppIcon name="save" size={15}/> Guardar asistencias</>}
+            </Btn>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
+// ============================================================
+//  2. ModalPlanEstudios
+//     Abre desde "Ver Plan de Estudios" en la card de docente.
+//     Carga el plan via GET /api/docentes/:id/plan
+//     Permite editar materias via PUT /api/docentes/:id/plan
+//     (solo admin puede editar; docentes solo ven)
+// ============================================================
+function ModalPlanEstudios({ docenteId, docenteNombre, open, onClose, userRol }) {
+  const toast = useToast();
+  const [data, setData]         = useState(null);   // { docente, grupos, materiasPorGrupo }
+  const [loading, setLoading]   = useState(false);
+  const [grupoSel, setGrupoSel] = useState(null);
+  const [semSel, setSemSel]     = useState(null);
+  const [editando, setEditando] = useState(null);   // materia en edición
+  const [formEdit, setFormEdit] = useState({});
+  const [saving, setSaving]     = useState(false);
+
+  // ── Carga ─────────────────────────────────────────────────
+  useEffect(() => {
+    if (!open || !docenteId) return;
+    let cancelled = false;
+    setLoading(true);
+
+    const cargar = async () => {
+      try {
+        const resp = await apiCall('GET', `/docentes/${docenteId}/plan`);
+        if (resp.ok) {
+          const d = await resp.json();
+          if (!cancelled) {
+            setData(d);
+            if (d.grupos.length > 0) {
+              setGrupoSel(d.grupos[0].id);
+              setSemSel(d.grupos[0].semestre);
+            }
+          }
+        } else {
+          throw new Error('Backend no disponible');
+        }
+      } catch {
+        // Fallback a datos mock
+        const docente = DOCENTES_MOCK.find(d => d.id === docenteId) || {};
+        const carreraId = CARRERAS.findIndex(c => c.especialidad === docente.especialidad) + 1 || 1;
+        const gruposMock = GRUPOS_MOCK.filter(g => g.docente_id === docenteId);
+        const materiasPorGrupo = {};
+        gruposMock.forEach(g => {
+          materiasPorGrupo[g.id] = MATERIAS_MAP[g.carrera_id]?.[g.semestre] || [];
+        });
+        if (!cancelled) {
+          setData({ docente, grupos: gruposMock, materiasPorGrupo });
+          if (gruposMock.length > 0) {
+            setGrupoSel(gruposMock[0].id);
+            setSemSel(gruposMock[0].semestre);
+          }
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+    cargar();
+    return () => { cancelled = true; };
+  }, [open, docenteId]);
+
+  // ── Editar materia ────────────────────────────────────────
+  const abrirEdicion = (materia) => {
+    setEditando(materia);
+    setFormEdit({ ...materia });
+  };
+
+  const guardarEdicion = async () => {
+    if (!formEdit.nombre?.trim()) { toast('El nombre es requerido', 'error'); return; }
+    setSaving(true);
+    try {
+      const resp = await apiCall('PUT', `/docentes/${docenteId}/plan`, {
+        materia_id: formEdit.id,
+        nombre:     formEdit.nombre,
+        horas:      formEdit.horas,
+        creditos:   formEdit.creditos,
+        tipo:       formEdit.tipo,
+      });
+      if (resp.ok) {
+        // Actualizar localmente
+        setData(prev => {
+          const materias = { ...prev.materiasPorGrupo };
+          Object.keys(materias).forEach(gid => {
+            materias[gid] = materias[gid].map(m =>
+              m.id === formEdit.id ? { ...m, ...formEdit } : m
+            );
+          });
+          return { ...prev, materiasPorGrupo: materias };
+        });
+        toast('Materia actualizada correctamente');
+        setEditando(null);
+      } else {
+        const err = await resp.json().catch(() => ({}));
+        toast(err.message || 'Error al actualizar', 'error');
+      }
+    } catch {
+      // Demo: actualización local
+      setData(prev => {
+        const materias = { ...prev.materiasPorGrupo };
+        Object.keys(materias).forEach(gid => {
+          materias[gid] = materias[gid].map(m =>
+            m.id === formEdit.id ? { ...m, ...formEdit } : m
+          );
+        });
+        return { ...prev, materiasPorGrupo: materias };
+      });
+      toast('Materia actualizada (demo)', 'success');
+      setEditando(null);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  if (!open) return null;
+  const grupos = data?.grupos || [];
+  const grupoActual = grupos.find(g => g.id === grupoSel);
+  const materias = data?.materiasPorGrupo?.[grupoSel] || [];
+
+  const colTipo = { comun: C.primary, especialidad: '#6b2d8b', practica: C.success };
+
+  return (
+    <div
+      style={{
+        position: 'fixed', inset: 0,
+        background: 'rgba(0,15,31,0.62)', backdropFilter: 'blur(4px)',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        zIndex: 1100, padding: 16,
+      }}
+      onClick={e => e.target === e.currentTarget && onClose()}
+    >
+      <div style={{
+        background: C.surface, borderRadius: 14, width: 860, maxWidth: '97vw',
+        maxHeight: '92vh', display: 'flex', flexDirection: 'column',
+        boxShadow: '0 28px 72px rgba(0,0,0,0.35)',
+      }}>
+        {/* Header */}
+        <div style={{
+          background: `linear-gradient(135deg, #6b2d8b, #4a1d6b)`,
+          borderRadius: '14px 14px 0 0', padding: '16px 24px',
+          display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+        }}>
+          <div>
+            <div style={{ fontSize: 16, fontWeight: 800, color: '#fff' }}>
+              <AppIcon name="book" size={18}/> Plan de Estudios — {docenteNombre}
+            </div>
+            <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.65)', marginTop: 2 }}>
+              {userRol === 'admin' ? 'Vista y edición habilitada' : 'Solo lectura'}
+            </div>
+          </div>
+          <button onClick={onClose} style={{
+            background: 'rgba(255,255,255,0.15)', border: 'none', color: '#fff',
+            width: 30, height: 30, borderRadius: '50%', cursor: 'pointer',
+            fontSize: 18, display: 'flex', alignItems: 'center', justifyContent: 'center',
+          }}>×</button>
+        </div>
+
+        {/* Selector de grupos */}
+        {grupos.length > 1 && (
+          <div style={{
+            padding: '12px 22px', borderBottom: `1px solid ${C.border}`,
+            background: C.surfaceAlt, display: 'flex', gap: 8, flexWrap: 'wrap',
+          }}>
+            <span style={{ fontSize: 12, color: C.textMuted, alignSelf: 'center', fontWeight: 600 }}>Grupo:</span>
+            {grupos.map(g => (
+              <button key={g.id} onClick={() => setGrupoSel(g.id)}
+                style={{
+                  padding: '6px 14px', borderRadius: 6, fontSize: 13, fontWeight: 700,
+                  cursor: 'pointer', fontFamily: 'inherit', fontFamily: 'monospace',
+                  background: grupoSel === g.id ? C.primary : 'transparent',
+                  border: `1.5px solid ${grupoSel === g.id ? C.primary : C.border}`,
+                  color: grupoSel === g.id ? '#fff' : C.textSub,
+                }}>
+                {g.clave} · {g.semestre}°
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* Contenido */}
+        <div style={{ flex: 1, overflowY: 'auto' }}>
+          {loading ? (
+            <div style={{ padding: 40, textAlign: 'center', color: C.textMuted }}>
+              <div style={{ width: 24, height: 24, border: `2px solid #6b2d8b`, borderTopColor: 'transparent', borderRadius: '50%', margin: '0 auto 10px', animation: 'spin 0.7s linear infinite' }} />
+              Cargando plan…
+            </div>
+          ) : (
+            <>
+              {/* Info del grupo */}
+              {grupoActual && (
+                <div style={{ padding: '12px 22px', background: '#f5eafd', borderBottom: `1px solid #e8d8f8` }}>
+                  <span style={{ fontSize: 13, color: '#6b2d8b', fontWeight: 600 }}>
+                    {CARRERAS.find(c => c.id === grupoActual.carrera_id)?.especialidad || 'Especialidad'}
+                    &nbsp;·&nbsp; Semestre {grupoActual.semestre}
+                    &nbsp;·&nbsp; Periodo {grupoActual.periodo}
+                  </span>
+                  <span style={{ fontSize: 13, color: '#6b2d8b', marginLeft: 16 }}>
+                    {materias.length} materias &nbsp;|&nbsp; {materias.reduce((s, m) => s + m.creditos, 0).toFixed(1)} créditos
+                  </span>
+                </div>
+              )}
+
+              {/* Tabla de materias */}
+              <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                <thead>
+                  <tr style={{ background: '#6b2d8b' }}>
+                    {['Materia', 'Tipo', 'Horas', 'Créditos', userRol === 'admin' ? 'Acciones' : ''].filter(Boolean).map(h => (
+                      <th key={h} style={{ padding: '10px 18px', textAlign: 'left', fontSize: 11, fontWeight: 700, color: '#fff', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {materias.length === 0 ? (
+                    <tr><td colSpan={5} style={{ padding: 32, textAlign: 'center', color: C.textMuted }}>Sin materias para este grupo.</td></tr>
+                  ) : materias.map((m, i) => (
+                    <tr key={m.id || i} style={{ background: i % 2 === 0 ? C.white : '#fdf9ff' }}>
+                      <td style={{ padding: '12px 18px', fontSize: 13, color: C.textMain, borderBottom: `1px solid ${C.border}` }}>
+                        {m.nombre}
+                      </td>
+                      <td style={{ padding: '12px 18px', borderBottom: `1px solid ${C.border}` }}>
+                        <Badge tipo={m.tipo} />
+                      </td>
+                      <td style={{ padding: '12px 18px', fontSize: 13, color: C.textMain, borderBottom: `1px solid ${C.border}` }}>
+                        {m.horas}h
+                      </td>
+                      <td style={{ padding: '12px 18px', fontSize: 13, color: C.textMain, borderBottom: `1px solid ${C.border}` }}>
+                        {m.creditos}
+                      </td>
+                      {userRol === 'admin' && (
+                        <td style={{ padding: '10px 18px', borderBottom: `1px solid ${C.border}` }}>
+                          <button onClick={() => abrirEdicion(m)} style={{
+                            background: 'transparent', border: `1.5px solid #6b2d8b`,
+                            color: '#6b2d8b', borderRadius: 5, padding: '4px 12px',
+                            fontSize: 12, cursor: 'pointer', fontWeight: 600,
+                          }}>Editar</button>
+                        </td>
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
+          )}
+        </div>
+
+        <div style={{ padding: '12px 22px', borderTop: `1px solid ${C.border}`, textAlign: 'right', background: C.surfaceAlt }}>
+          <Btn variant="ghost" onClick={onClose}>Cerrar</Btn>
+        </div>
+      </div>
+
+      {/* Sub-modal de edición */}
+      {editando && (
+        <div style={{
+          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1200,
+        }}
+          onClick={e => e.target === e.currentTarget && setEditando(null)}
+        >
+          <div style={{ background: C.surface, borderRadius: 12, width: 480, padding: 28, boxShadow: '0 20px 60px rgba(0,0,0,0.3)' }}>
+            <h3 style={{ margin: '0 0 18px', fontSize: 15, fontWeight: 700, color: C.textMain, display:"flex", alignItems:"center", gap:8 }}><AppIcon name="pencil" size={16}/> Editar Materia</h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <Inp label="Nombre de la materia" value={formEdit.nombre || ''} onChange={e => setFormEdit({ ...formEdit, nombre: e.target.value })} required />
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 10 }}>
+                <Inp label="Horas" type="number" value={String(formEdit.horas || '')} onChange={e => setFormEdit({ ...formEdit, horas: Number(e.target.value) })} />
+                <Inp label="Créditos" type="number" value={String(formEdit.creditos || '')} onChange={e => setFormEdit({ ...formEdit, creditos: Number(e.target.value) })} />
+                <Sel label="Tipo" value={formEdit.tipo || 'comun'} onChange={e => setFormEdit({ ...formEdit, tipo: e.target.value })}
+                  options={[{ value: 'comun', label: 'Común' }, { value: 'especialidad', label: 'Especialidad' }, { value: 'practica', label: 'Práctica' }]} />
+              </div>
+            </div>
+            <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', marginTop: 20 }}>
+              <Btn variant="ghost" onClick={() => setEditando(null)}>Cancelar</Btn>
+              <Btn variant="primary" onClick={guardarEdicion} disabled={saving}>
+                {saving ? 'Guardando…' : 'Guardar cambios'}
+              </Btn>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+
+// ============================================================
+//  3. ModalFichaAlumno
+//     Abre desde la tabla de alumnos en GrupoDetalleAdmin o AlumnosPage.
+//     Muestra info personal, asistencias y calificaciones.
+// ============================================================
+function ModalFichaAlumno({ alumno, grupoId, open, onClose }) {
+  const [detalle, setDetalle]   = useState(null);
+  const [loading, setLoading]   = useState(false);
+  const [tabDet, setTabDet]     = useState('info');
+
+  useEffect(() => {
+    if (!open || !alumno) return;
+    let cancelled = false;
+    setLoading(true);
+
+    const cargar = async () => {
+      try {
+        const resp = await apiCall('GET', `/grupos/${grupoId}/alumno/${alumno.id || alumno.alumno_id}`);
+        if (resp.ok) {
+          const d = await resp.json();
+          if (!cancelled) setDetalle(d);
+        } else {
+          throw new Error();
+        }
+      } catch {
+        // Datos mock básicos
+        if (!cancelled) setDetalle({ alumno, asistencias: [], calificaciones: [] });
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+    if (grupoId) cargar();
+    else {
+      // Sin grupoId, usar datos básicos
+      setDetalle({ alumno, asistencias: [], calificaciones: [] });
+      setLoading(false);
+    }
+    return () => { cancelled = true; };
+  }, [open, alumno, grupoId]);
+
+  if (!open) return null;
+  const a = detalle?.alumno || alumno || {};
+
+  const tabStyle = (t) => ({
+    padding: '9px 18px', border: 'none', cursor: 'pointer', fontFamily: 'inherit',
+    fontSize: 14, fontWeight: tabDet === t ? 700 : 500,
+    color: tabDet === t ? C.primary : C.textMuted, background: 'transparent',
+    borderBottom: tabDet === t ? `2px solid ${C.primary}` : '2px solid transparent',
+    transition: 'all 0.12s',
+  });
+
+  return (
+    <div
+      style={{ position: 'fixed', inset: 0, background: 'rgba(0,15,31,0.62)', backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1200, padding: 16 }}
+      onClick={e => e.target === e.currentTarget && onClose()}
+    >
+      <div style={{ background: C.surface, borderRadius: 14, width: 720, maxWidth: '97vw', maxHeight: '92vh', display: 'flex', flexDirection: 'column', boxShadow: '0 28px 72px rgba(0,0,0,0.35)' }}>
+        {/* Header con avatar */}
+        <div style={{ background: `linear-gradient(135deg, ${C.primary}, #1B5495)`, borderRadius: '14px 14px 0 0', padding: '20px 26px', display: 'flex', gap: 16, alignItems: 'center' }}>
+          <div style={{ width: 52, height: 52, borderRadius: '50%', background: C.accent, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, fontWeight: 900, color: C.textMain, flexShrink: 0 }}>
+            {(a.nombre || '').split(' ').slice(0, 2).map(w => w[0]).join('')}
+          </div>
+          <div style={{ flex: 1 }}>
+            <div style={{ fontSize: 17, fontWeight: 800, color: '#fff' }}>{a.nombre || '—'}</div>
+            <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.65)', marginTop: 2 }}>
+              {a.matricula} &nbsp;·&nbsp; {a.carrera || 'Matemáticas'} &nbsp;·&nbsp; {a.semestre}° Semestre
+            </div>
+          </div>
+          <button onClick={onClose} style={{ background: 'rgba(255,255,255,0.15)', border: 'none', color: '#fff', width: 30, height: 30, borderRadius: '50%', cursor: 'pointer', fontSize: 18, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>×</button>
+        </div>
+
+        {/* Tabs */}
+        <div style={{ display: 'flex', borderBottom: `1px solid ${C.border}`, paddingLeft: 4 }}>
+          <button style={tabStyle('info')} onClick={() => setTabDet('info')}><AppIcon name="users" size={16}/> Información personal</button>
+          {grupoId && <button style={tabStyle('asist')} onClick={() => setTabDet('asist')}><AppIcon name="calendar" size={16}/> Asistencias</button>}
+          {grupoId && <button style={tabStyle('cals')} onClick={() => setTabDet('cals')}><AppIcon name="chart" size={16}/> Calificaciones</button>}
+        </div>
+
+        {/* Contenido tabs */}
+        <div style={{ flex: 1, overflowY: 'auto', padding: '20px 26px' }}>
+          {loading ? (
+            <div style={{ padding: 40, textAlign: 'center', color: C.textMuted }}>
+              <div style={{ width: 24, height: 24, border: `2px solid ${C.primary}`, borderTopColor: 'transparent', borderRadius: '50%', margin: '0 auto 10px', animation: 'spin 0.7s linear infinite' }} />
+              Cargando información…
+            </div>
+          ) : (
+            <>
+              {tabDet === 'info' && (
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px 24px' }}>
+                  {[
+                    ['Nombre completo',    a.nombre],
+                    ['Matrícula',         a.matricula],
+                    ['CURP',              a.curp || '—'],
+                    ['Fecha de nacimiento', a.fecha_nacimiento ? new Date(a.fecha_nacimiento).toLocaleDateString('es-MX') : '—'],
+                    ['Género',            { M: 'Masculino', F: 'Femenino', NB: 'No Binario' }[a.genero] || a.genero || '—'],
+                    ['Correo electrónico', a.email],
+                    ['Carrera',           a.carrera || 'Lic. Educación Secundaria'],
+                    ['Semestre',          a.semestre ? `${a.semestre}°` : '—'],
+                    ['Situación',         a.situacion || 'activo'],
+                    ['Beca',              a.beca > 0 ? `$${Number(a.beca).toLocaleString('es-MX')} MXN` : 'Sin beca'],
+                    ['Pagos al día',      a.pagos_al_dia ? 'Sí' : 'Pendiente'],
+                  ].map(([k, v]) => (
+                    <div key={k} style={{ padding: '10px 0', borderBottom: `1px solid ${C.border}` }}>
+                      <div style={{ fontSize: 11, fontWeight: 700, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 3 }}>{k}</div>
+                      <div style={{ fontSize: 14, color: C.textMain, fontWeight: 500 }}>{v || '—'}</div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {tabDet === 'asist' && (
+                <div>
+                  {(detalle?.asistencias || []).length === 0 ? (
+                    <div style={{ textAlign: 'center', padding: 32, color: C.textMuted }}>Sin registros de asistencia aún.</div>
+                  ) : (
+                    <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                      <thead>
+                        <tr style={{ background: C.primary }}>
+                          {['Fecha', 'Estado'].map(h => (
+                            <th key={h} style={{ padding: '9px 14px', fontSize: 11, fontWeight: 700, color: '#fff', textTransform: 'uppercase', letterSpacing: '0.05em', textAlign: 'left' }}>{h}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {(detalle.asistencias || []).map((r, i) => (
+                          <tr key={i} style={{ background: i % 2 === 0 ? C.white : C.surfaceAlt }}>
+                            <td style={{ padding: '10px 14px', fontSize: 13, color: C.textMain, borderBottom: `1px solid ${C.border}` }}>
+                              {new Date(r.fecha).toLocaleDateString('es-MX', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}
+                            </td>
+                            <td style={{ padding: '10px 14px', borderBottom: `1px solid ${C.border}` }}>
+                              <Badge tipo={r.estado} />
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  )}
+                </div>
+              )}
+
+              {tabDet === 'cals' && (
+                <div>
+                  {(detalle?.calificaciones || []).length === 0 ? (
+                    <div style={{ textAlign: 'center', padding: 32, color: C.textMuted }}>Sin calificaciones capturadas aún.</div>
+                  ) : (
+                    <DataTable
+                      columns={[
+                        { key: 'materia', label: 'Materia' },
+                        { key: 'parcial_1', label: 'P1', render: v => v ?? '—' },
+                        { key: 'parcial_2', label: 'P2', render: v => v ?? '—' },
+                        { key: 'parcial_3', label: 'P3', render: v => v ?? '—' },
+                        { key: 'calificacion_final', label: 'Final', render: v => <strong style={{ color: v >= 6 ? C.success : C.danger }}>{v ?? '—'}</strong> },
+                      ]}
+                      rows={detalle.calificaciones}
+                    />
+                  )}
+                </div>
+              )}
+            </>
+          )}
+        </div>
+
+        <div style={{ padding: '12px 22px', borderTop: `1px solid ${C.border}`, textAlign: 'right', background: C.surfaceAlt }}>
+          <Btn variant="ghost" onClick={onClose}>Cerrar</Btn>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
+// ============================================================
+//  4. GrupoDetalleAdmin
+//     Reemplaza / extiende la vista de detalle de grupo.
+//     Carga alumnos via GET /api/grupos/:id/alumnos (JOIN)
+//     Muestra tabla con: nombre, matrícula, asistencia %, promedio, situación.
+//     Abre modal de ficha individual (ModalFichaAlumno).
+// ============================================================
+function GrupoDetalleAdmin({ grupoId, onBack, state }) {
+  const [data, setData]         = useState(null);
+  const [loading, setLoading]   = useState(false);
+  const [search, setSearch]     = useState('');
+  const [alumnoSel, setAlumno]  = useState(null);
+  const [modalFicha, setFicha]  = useState(false);
+
+  useEffect(() => {
+    if (!grupoId) return;
+    let cancelled = false;
+    setLoading(true);
+
+    const cargar = async () => {
+      try {
+        const resp = await apiCall('GET', `/grupos/${grupoId}/alumnos`);
+        if (resp.ok) {
+          const d = await resp.json();
+          if (!cancelled) setData(d);
+        } else throw new Error();
+      } catch {
+        // Fallback mock
+        const grupo = GRUPOS_MOCK.find(g => g.id === grupoId) || {};
+        const alumnos = (ALUMNOS_POR_GRUPO[grupoId] || []).map(a => ({
+          ...a,
+          alumno_id: a.id,
+          situacion: 'activo',
+          pct_asistencia: null,
+          promedio_general: null,
+          carrera: CARRERAS.find(c => c.id === grupo.carrera_id)?.especialidad || '—',
+          semestre: grupo.semestre,
+        }));
+        if (!cancelled) setData({ grupo, alumnos });
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+    cargar();
+    return () => { cancelled = true; };
+  }, [grupoId]);
+
+  const grupo = data?.grupo || {};
+  const carrera = CARRERAS.find(c => c.id === grupo.carrera_id);
+  const docente = state.docentes.find(d => d.id === grupo.docente_id);
+
+  const filtrados = (data?.alumnos || []).filter(a => {
+    const t = search.toLowerCase();
+    return !t || a.nombre?.toLowerCase().includes(t) || a.matricula?.toLowerCase().includes(t);
+  });
+
+  return (
+    <div>
+      {/* Breadcrumb */}
+      <div style={{ marginBottom: 20, display: 'flex', alignItems: 'center', gap: 12 }}>
+        <button onClick={onBack} style={{ background: 'transparent', border: `1px solid ${C.border}`, color: C.textSub, borderRadius: 7, padding: '7px 14px', fontSize: 13, cursor: 'pointer', fontFamily: 'inherit' }}>
+          ← Volver a grupos
+        </button>
+        <div>
+          <h1 style={{ margin: 0, fontSize: 20, fontWeight: 800, color: C.textMain }}>
+            Grupo: <span style={{ fontFamily: 'monospace', color: C.primary }}>{grupo.clave || '…'}</span>
+          </h1>
+          <p style={{ margin: 0, fontSize: 13, color: C.textMuted }}>
+            {carrera?.especialidad} · Semestre {grupo.semestre} · {grupo.periodo} · Docente: {docente?.nombre || '—'}
+          </p>
+        </div>
+      </div>
+
+      {/* Stats rápidas */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 14, marginBottom: 20 }}>
+        <StatCard label="Alumnos inscritos" value={data?.alumnos?.length ?? '…'} icon="users" color={C.primary} />
+        <StatCard label="Cupo máximo"       value={grupo.cupo ?? '—'}             icon="building" color="#1B5495" />
+        <StatCard label="% Asistencia prom" value={
+          data?.alumnos?.filter(a => a.pct_asistencia).length > 0
+            ? (data.alumnos.reduce((s, a) => s + (a.pct_asistencia || 0), 0) / data.alumnos.filter(a => a.pct_asistencia).length).toFixed(1) + '%'
+            : 'N/D'
+        } icon="calendar" color={C.success} />
+        <StatCard label="Promedio general"  value={
+          data?.alumnos?.filter(a => a.promedio_general).length > 0
+            ? (data.alumnos.reduce((s, a) => s + (a.promedio_general || 0), 0) / data.alumnos.filter(a => a.promedio_general).length).toFixed(2)
+            : 'N/D'
+        } icon="chart" color={C.accent} />
+      </div>
+
+      {/* Buscador */}
+      <Card style={{ padding: '12px 18px', marginBottom: 14 }}>
+        <Inp label="" value={search} onChange={e => setSearch(e.target.value)} placeholder="Buscar alumno por nombre o matrícula…" />
+      </Card>
+
+      {/* Tabla con JOIN */}
+      <Card style={{ overflow: 'hidden' }}>
+        <div style={{ padding: '13px 18px', background: C.surfaceAlt, borderBottom: `1px solid ${C.border}`, display: 'flex', justifyContent: 'space-between' }}>
+          <span style={{ fontSize: 14, fontWeight: 700, color: C.textMain }}>
+            Alumnos inscritos · {filtrados.length} resultado{filtrados.length !== 1 ? 's' : ''}
+          </span>
+          <span style={{ fontSize: 12, color: C.textMuted }}>Datos con JOIN de asistencia y calificaciones</span>
+        </div>
+
+        {loading ? (
+          <div style={{ padding: 40, textAlign: 'center', color: C.textMuted }}>
+            <div style={{ width: 24, height: 24, border: `2px solid ${C.primary}`, borderTopColor: 'transparent', borderRadius: '50%', margin: '0 auto 10px', animation: 'spin 0.7s linear infinite' }} />
+            Cargando alumnos…
+          </div>
+        ) : (
+          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+            <thead>
+              <tr style={{ background: C.primary }}>
+                {['Alumno', 'Matrícula', 'Situación', 'Asistencia', 'Promedio', 'Beca', 'Acciones'].map(h => (
+                  <th key={h} style={{ padding: '10px 16px', fontSize: 11, fontWeight: 700, color: '#fff', textTransform: 'uppercase', letterSpacing: '0.05em', textAlign: h === 'Alumno' ? 'left' : 'center', whiteSpace: 'nowrap' }}>{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {filtrados.length === 0 ? (
+                <tr><td colSpan={7} style={{ padding: 32, textAlign: 'center', color: C.textMuted }}>Sin alumnos que coincidan con la búsqueda.</td></tr>
+              ) : filtrados.map((a, i) => {
+                const pct = a.pct_asistencia;
+                const pctColor = pct == null ? C.textMuted : pct >= 80 ? C.success : pct >= 60 ? C.warning : C.danger;
+                const prom = a.promedio_general;
+                const promColor = prom == null ? C.textMuted : prom >= 8 ? C.success : prom >= 6 ? C.warning : C.danger;
+                return (
+                  <tr key={a.id || a.alumno_id || i} style={{ background: i % 2 === 0 ? C.white : C.surfaceAlt }}>
+                    <td style={{ padding: '12px 16px', borderBottom: `1px solid ${C.border}` }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                        <AvatarCircle nombre={a.nombre} />
+                        <div>
+                          <div style={{ fontSize: 14, fontWeight: 600, color: C.textMain }}>{a.nombre}</div>
+                          <div style={{ fontSize: 12, color: C.textMuted }}>{a.email}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td style={{ padding: '12px 16px', borderBottom: `1px solid ${C.border}`, textAlign: 'center' }}>
+                      <MatriculaBadge val={a.matricula} />
+                    </td>
+                    <td style={{ padding: '12px 16px', borderBottom: `1px solid ${C.border}`, textAlign: 'center' }}>
+                      <Badge tipo={a.situacion === 'activo' ? 'activo' : 'no_acreditada'} />
+                    </td>
+                    <td style={{ padding: '12px 16px', borderBottom: `1px solid ${C.border}`, textAlign: 'center' }}>
+                      {pct != null ? (
+                        <div>
+                          <div style={{ fontSize: 14, fontWeight: 800, color: pctColor }}>{pct}%</div>
+                          <div style={{ fontSize: 11, color: C.textMuted }}>
+                            {a.asist_presentes ?? 0}P · {a.asist_faltas ?? 0}F · {a.asist_justificadas ?? 0}J
+                          </div>
+                        </div>
+                      ) : <span style={{ color: C.textMuted, fontSize: 12 }}>Sin datos</span>}
+                    </td>
+                    <td style={{ padding: '12px 16px', borderBottom: `1px solid ${C.border}`, textAlign: 'center' }}>
+                      {prom != null
+                        ? <span style={{ fontSize: 15, fontWeight: 800, color: promColor }}>{prom}</span>
+                        : <span style={{ color: C.textMuted, fontSize: 12 }}>Sin datos</span>}
+                    </td>
+                    <td style={{ padding: '12px 16px', borderBottom: `1px solid ${C.border}`, textAlign: 'center' }}>
+                      {(a.beca > 0)
+                        ? <span style={{ fontSize: 12, fontWeight: 600, color: C.success, display:"inline-flex", alignItems:"center", gap:4 }}><AppIcon name="graduation" size={13}/>${Number(a.beca).toLocaleString('es-MX')}</span>
+                        : <span style={{ color: C.textMuted, fontSize: 12 }}>—</span>}
+                    </td>
+                    <td style={{ padding: '10px 16px', borderBottom: `1px solid ${C.border}`, textAlign: 'center' }}>
+                      <button
+                        onClick={() => { setAlumno(a); setFicha(true); }}
+                        style={{ background: 'transparent', border: `1.5px solid ${C.primary}`, color: C.primary, borderRadius: 5, padding: '4px 12px', fontSize: 12, cursor: 'pointer', fontWeight: 600 }}
+                      >
+                        Ver ficha
+                      </button>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        )}
+      </Card>
+
+      {/* Modal ficha individual */}
+      <ModalFichaAlumno
+        alumno={alumnoSel}
+        grupoId={grupoId}
+        open={modalFicha}
+        onClose={() => { setFicha(false); setAlumno(null); }}
+      />
+    </div>
+  );
+}
+
+
+// ============================================================
+//  5. GruposPageFase1  (reemplaza GruposPage en renderPage)
+//     Añade: botón "Ver grupo" → GrupoDetalleAdmin
+//     Mantiene: botón "Crear grupo"
+// ============================================================
+function GruposPageFase1() {
+  const { state, dispatch } = useContext(AppCtx);
+  const toast = useToast();
+  const [modal, setModal]     = useState(false);
+  const [detailId, setDetail] = useState(null);   // null = lista, número = detalle
+  const [form, setForm]       = useState({ clave: '', carrera_id: '1', semestre: '1', docente_id: '1', periodo: '2025-1', cupo: '35' });
+
+  const save = () => {
+    if (!form.clave.trim()) { toast('Ingresa la clave del grupo', 'error'); return; }
+    dispatch({ type: 'ADD_GRUPO', p: { id: Date.now(), ...form, carrera_id: Number(form.carrera_id), semestre: Number(form.semestre), docente_id: Number(form.docente_id), cupo: Number(form.cupo) } });
+    toast(`Grupo ${form.clave} creado`);
+    setModal(false);
+  };
+
+  // Si hay detalle seleccionado, mostrar GrupoDetalleAdmin
+  if (detailId) {
+    return (
+      <GrupoDetalleAdmin
+        grupoId={detailId}
+        state={state}
+        onBack={() => setDetail(null)}
+      />
+    );
+  }
+
+  return (
+    <div>
+      <SectionHeader
+        title="Grupos"
+        subtitle={`${state.grupos.length} grupos registrados`}
+        action={<Btn variant="accent" icon="+" onClick={() => setModal(true)}>Crear grupo</Btn>}
+      />
+
+      {/* Cards de grupos con botón "Ver grupo" */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 16, marginBottom: 20 }}>
+        {state.grupos.map(g => {
+          const car = CARRERAS.find(c => c.id === g.carrera_id);
+          const doc = state.docentes.find(d => d.id === g.docente_id);
+          const numAlumnos = (ALUMNOS_POR_GRUPO[g.id] || []).length;
+          return (
+            <Card key={g.id} style={{ padding: '20px 22px', borderTop: `3px solid ${C.primary}` }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
+                <span style={{ fontFamily: 'monospace', fontSize: 18, fontWeight: 900, color: C.primary }}>{g.clave}</span>
+                <Badge tipo="activo" />
+              </div>
+              <div style={{ fontSize: 13, color: C.textSub, marginBottom: 2 }}>{car?.especialidad}</div>
+              <div style={{ fontSize: 13, color: C.textMuted, marginBottom: 2 }}>Semestre {g.semestre} · {g.periodo}</div>
+              <div style={{ fontSize: 13, color: C.textMuted, marginBottom: 12 }}>{doc?.nombre || '—'}</div>
+              {/* Mini barra de ocupación */}
+              <div style={{ marginBottom: 12 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: C.textMuted, marginBottom: 4 }}>
+                  <span>{pluralize(numAlumnos,"alumno","alumnos")}</span>
+                  <span>Cupo: {g.cupo}</span>
+                </div>
+                <div style={{ height: 5, background: C.border, borderRadius: 3 }}>
+                  <div style={{ height: 5, width: `${Math.min(numAlumnos / g.cupo * 100, 100)}%`, background: C.primary, borderRadius: 3, transition: 'width 0.4s' }} />
+                </div>
+              </div>
+              <Btn variant="primary" size="sm" fullWidth onClick={() => setDetail(g.id)}>
+                <AppIcon name="users" size={16}/> Ver grupo y alumnos →
+              </Btn>
+            </Card>
+          );
+        })}
+      </div>
+
+      {/* Tabla resumen */}
+      <Card>
+        <DataTable
+          columns={[
+            { key: 'clave',      label: 'Clave',       render: v => <span style={{ fontFamily: 'monospace', fontWeight: 800, color: C.primary, fontSize: 14 }}>{v}</span> },
+            { key: 'carrera_id', label: 'Especialidad', render: v => CARRERAS.find(c => c.id === v)?.especialidad || '—' },
+            { key: 'semestre',   label: 'Semestre',     render: v => `${v}°` },
+            { key: 'docente_id', label: 'Docente',      render: v => state.docentes.find(d => d.id === v)?.nombre || '—' },
+            { key: 'periodo',    label: 'Periodo' },
+            { key: 'cupo',       label: 'Cupo',         render: v => pluralize(v, 'alumno', 'alumnos') },
+            { key: 'id',         label: 'Detalle',      render: (v) => <button onClick={() => setDetail(v)} style={{ background: 'transparent', border: `1.5px solid ${C.primary}`, color: C.primary, borderRadius: 5, padding: '4px 12px', fontSize: 12, cursor: 'pointer', fontWeight: 600 }}>Ver →</button> },
+          ]}
+          rows={state.grupos}
+        />
+      </Card>
+
+      {/* Modal crear grupo */}
+      <Modal title="Crear grupo" open={modal} onClose={() => setModal(false)}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+            <Inp label="Clave del grupo" value={form.clave} onChange={e => setForm({ ...form, clave: e.target.value })} placeholder="MAT-3A" required />
+            <Sel label="Periodo" value={form.periodo} onChange={e => setForm({ ...form, periodo: e.target.value })} options={['2025-1', '2025-2', '2026-1'].map(p => ({ value: p, label: p }))} />
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+            <Sel label="Especialidad" value={form.carrera_id} onChange={e => setForm({ ...form, carrera_id: e.target.value })} options={CARRERAS.map(c => ({ value: String(c.id), label: c.especialidad }))} required />
+            <Sel label="Semestre" value={form.semestre} onChange={e => setForm({ ...form, semestre: e.target.value })} options={[1, 2, 3, 4, 5, 6, 7, 8].map(s => ({ value: String(s), label: `${s}°` }))} />
+          </div>
+          <Sel label="Docente" value={form.docente_id} onChange={e => setForm({ ...form, docente_id: e.target.value })} options={state.docentes.map(d => ({ value: String(d.id), label: d.nombre }))} required />
+          <Inp label="Cupo máximo" type="number" value={form.cupo} onChange={e => setForm({ ...form, cupo: e.target.value })} />
+        </div>
+        <ModalFooter onCancel={() => setModal(false)} onConfirm={save} confirmLabel="Crear grupo" />
+      </Modal>
+    </div>
+  );
+}
+
+
+// ============================================================
+//  6. DocentesPageFase1  (reemplaza DocentesPage en renderPage)
+//     Añade botones: "Pasar Asistencia" y "Ver Plan"
+// ============================================================
+function DocentesPageFase1() {
+  const { state, dispatch } = useContext(AppCtx);
+  const toast  = useToast();
+  const user   = state.user;
+
+  // Modal estados
+  const [asistModal, setAsist]     = useState({ open: false, grupoId: null, clave: '' });
+  const [planModal, setPlan]       = useState({ open: false, docenteId: null, nombre: '' });
+  const [modal, setModal]          = useState(false);
+  const [editing, setEditing]      = useState(null);
+  const [saving, setSaving]        = useState(false);
+  const emptyForm = { nombre: '', email: '', clave: '', especialidad: 'Matemáticas', horas_asignadas: 12, sueldo: 16000 };
+  const [form, setForm]            = useState(emptyForm);
+
+  const openNew  = () => { setEditing(null); setForm(emptyForm); setModal(true); };
+  const openEdit = (d) => { setEditing(d); setForm({...d}); setModal(true); };
+
+  const save = async () => {
+    if (!form.nombre.trim() || !form.email.trim() || !form.clave.trim()) {
+      toast('Completa los campos requeridos', 'error'); return;
+    }
+    setSaving(true);
+    const payload = { nombre: form.nombre.trim(), email: form.email.trim(), clave: form.clave.trim(), especialidad: form.especialidad, horas_semanales: Number(form.horas_asignadas), sueldo_mensual: Number(form.sueldo) };
+    const token = localStorage.getItem('auth') || localStorage.getItem('token') || '';
+    const url   = editing ? `http://localhost:3001/api/docentes/${editing.id}` : 'http://localhost:3001/api/docentes';
+    try {
+      const resp = await fetch(url, { method: editing ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify(payload) });
+      const data = resp.ok ? await resp.json() : {};
+      const d = { id: editing ? editing.id : (data.id || Date.now()), nombre: payload.nombre, email: payload.email, clave: payload.clave, especialidad: payload.especialidad, horas_asignadas: payload.horas_semanales, sueldo: payload.sueldo_mensual };
+      dispatch({ type: editing ? 'UPD_DOCENTE' : 'ADD_DOCENTE', p: d });
+      toast(editing ? 'Docente actualizado' : 'Docente registrado');
+    } catch {
+      toast('Error al conectar con el servidor', 'error');
+    } finally {
+      setSaving(false); setModal(false);
+    }
+  };
+
+  const sueldoTotal = state.docentes.reduce((s, d) => s + Number(d.sueldo || 0), 0);
+
+  // Para "Pasar Asistencia" desde la card de docente buscamos el primer grupo
+  const primerGrupo = (docenteId) => GRUPOS_MOCK.find(g => g.docente_id === docenteId);
+
+  return (
+    <div>
+      <SectionHeader title="Docentes y Nómina" subtitle={`${state.docentes.length} docentes registrados`}
+        action={user?.rol === 'admin' ? <Btn variant="accent" icon="+" onClick={openNew}>Registrar docente</Btn> : null} />
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 16, marginBottom: 24 }}>
+        <StatCard label="Total docentes"  value={state.docentes.length}                                     icon="teacher" color={C.primary} />
+        <StatCard label="Horas totales"   value={state.docentes.reduce((s, d) => s + (d.horas_asignadas || 0), 0)} icon="clock" color="#1B5495" sub="por semana" />
+        <StatCard label="Nómina mensual"  value={new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(sueldoTotal)}                 icon="banknote" color={C.success} />
+      </div>
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 16 }}>
+        {state.docentes.map(d => {
+          const grupo = primerGrupo(d.id);
+          return (
+            <Card key={d.id} style={{ padding: '20px 22px', borderTop: '3px solid #1B5495', display: 'flex', flexDirection: 'column' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14 }}>
+                <AvatarCircle nombre={d.nombre} color="#1B5495" bg="#ebf3ff" />
+                <div>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: C.textMain }}>{d.nombre}</div>
+                  <span style={{ display: 'inline-block', padding: '2px 8px', borderRadius: 5, background: '#ebf3ff', color: '#1B5495', fontSize: 11, fontWeight: 700, fontFamily: 'monospace' }}>{d.clave}</span>
+                </div>
+              </div>
+              <div style={{ fontSize: 13, color: C.textSub, marginBottom: 3 }}><b>Especialidad:</b> {d.especialidad}</div>
+              <div style={{ fontSize: 13, color: C.textSub, marginBottom: 3 }}><b>Horas:</b> {d.horas_asignadas}h/sem</div>
+              <div style={{ fontSize: 13, color: C.textSub, marginBottom: 14 }}><b>Sueldo:</b> {new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(d.sueldo || 0)}/mes</div>
+
+              {/* Botones de acción NUEVOS */}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 7, marginTop: 'auto' }}>
+                {/* Pasar Asistencia */}
+                {grupo && (
+                  <button
+                    onClick={() => setAsist({ open: true, grupoId: grupo.id, clave: grupo.clave })}
+                    style={{
+                      padding: '8px 14px', borderRadius: 7, cursor: 'pointer', fontFamily: 'inherit',
+                      fontSize: 13, fontWeight: 700, textAlign: 'left',
+                      background: C.successBg, border: `1.5px solid ${C.successBd}`, color: C.success,
+                      display: 'flex', alignItems: 'center', gap: 8,
+                    }}>
+                    <AppIcon name="calendar" size={18}/> Pasar Asistencia — <span style={{ fontFamily: 'monospace' }}>{grupo.clave}</span>
+                  </button>
+                )}
+                {/* Ver Plan de Estudios */}
+                <button
+                  onClick={() => setPlan({ open: true, docenteId: d.id, nombre: d.nombre })}
+                  style={{
+                    padding: '8px 14px', borderRadius: 7, cursor: 'pointer', fontFamily: 'inherit',
+                    fontSize: 13, fontWeight: 700, textAlign: 'left',
+                    background: '#f5eafd', border: '1.5px solid #d8b4fe', color: '#6b2d8b',
+                    display: 'flex', alignItems: 'center', gap: 8,
+                  }}>
+                  <AppIcon name="book" size={16}/> Ver Plan de Estudios
+                </button>
+                {/* Editar (solo admin) */}
+                {user?.rol === 'admin' && (
+                  <button onClick={() => openEdit(d)} style={{ background: 'transparent', border: `1.5px solid ${C.primary}`, color: C.primary, borderRadius: 7, padding: '7px 14px', fontSize: 12, cursor: 'pointer', fontWeight: 600, fontFamily: 'inherit' }}>
+                    <AppIcon name="pencil" size={15}/> Editar docente
+                  </button>
+                )}
+              </div>
+            </Card>
+          );
+        })}
+      </div>
+
+      {/* Modal registrar / editar docente */}
+      <Modal title={editing ? 'Editar docente' : 'Registrar docente'} open={modal} onClose={() => setModal(false)}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <Inp label="Nombre completo"       value={form.nombre}           onChange={e=>setForm({...form,nombre:e.target.value})}           required placeholder="Mtra./Dr. Nombre Apellido"/>
+          <Inp label="Correo institucional" type="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})}            required placeholder="docente@ensem.edu.mx"/>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+            <Inp label="Clave docente" value={form.clave}    onChange={e=>setForm({...form,clave:e.target.value})}    required placeholder="DOC-006"/>
+            <Sel label="Especialidad"  value={form.especialidad} onChange={e=>setForm({...form,especialidad:e.target.value})}
+              options={CARRERAS.map(c=>({value:c.especialidad,label:c.especialidad}))}/>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+            <Inp label="Horas semanales" type="number" value={String(form.horas_asignadas)} onChange={e=>setForm({...form,horas_asignadas:e.target.value})}/>
+            <Inp label="Sueldo mensual (MXN)" type="number" value={String(form.sueldo)}    onChange={e=>setForm({...form,sueldo:e.target.value})}/>
+          </div>
+        </div>
+        <ModalFooter onCancel={()=>setModal(false)} onConfirm={save} loading={saving} confirmLabel={editing?"Guardar cambios":"Registrar"}/>
+      </Modal>
+
+      {/* Modal Asistencia */}
+      <ModalAsistencia
+        grupoId={asistModal.grupoId}
+        grupoClave={asistModal.clave}
+        open={asistModal.open}
+        onClose={() => setAsist({ open: false, grupoId: null, clave: '' })}
+      />
+
+      {/* Modal Plan de Estudios */}
+      <ModalPlanEstudios
+        docenteId={planModal.docenteId}
+        docenteNombre={planModal.nombre}
+        open={planModal.open}
+        onClose={() => setPlan({ open: false, docenteId: null, nombre: '' })}
+        userRol={user?.rol}
+      />
+    </div>
+  );
+}
+
+// ============================================================
 // COMPONENTE PRINCIPAL
 // ============================================================
 function Sistema() {
   const navigate = useNavigate();
   const [state,dispatch] = useReducer(reducer, null, getInitState);
   const [page,setPage]   = useState("dashboard");
+  const [mobileNavOpen,setMobileNavOpen] = useState(false);
   const [welcome,setWelcome]   = useState(false);
   const [pendingUser,setPendingUser] = useState(null);
+  const [asistModal, setAsistModal] = useState({ open: false, grupoId: null, clave: '' });
+  const [planModal, setPlanModal]   = useState({ open: false, docenteId: null, nombre: '' });
+  const [alumnoSel, setAlumnoSel]   = useState(null);
+  const [modalFicha, setModalFicha] = useState(false);
 
   // ── Protección de ruta + validación de token ─────────────────────
   useEffect(()=>{
@@ -2310,7 +3585,7 @@ function Sistema() {
         const headers = authHeaders();
         if (!headers["Authorization"]) return;  // sesión inválida, ya redirigido
 
-        const resp = await fetch("http://localhost:3000/api/docentes", { headers });
+        const resp = await fetch("http://localhost:3001/api/docentes", { headers });
 
         if (resp.status === 401) {
           console.warn("[SIENSEM] Token rechazado por el servidor (401). Cerrando sesión.");
@@ -2348,7 +3623,7 @@ function Sistema() {
   },[pendingUser]);
 
   const handleLogout = useCallback(()=>{
-    // ✅ Limpiar TODAS las claves de sesión — nunca dejar "auth"="1"
+    // Limpiar todas las claves de sesión para no conservar valores de autenticación inválidos.
     localStorage.removeItem("token");
     localStorage.removeItem("auth");
     localStorage.removeItem("user");
@@ -2365,15 +3640,16 @@ function Sistema() {
   return (
     <AppCtx.Provider value={{ state, dispatch:handleDispatch }}>
       <style>{GLOBAL_CSS}</style>
-      <div style={{fontFamily:"-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif",background:C.bg,minHeight:"100vh"}}>
-        <Sidebar page={page} onNav={setPage} user={user} onLogout={handleLogout}/>
-        <div style={{marginLeft:228,minHeight:"100vh",display:"flex",flexDirection:"column"}}>
-          <Navbar label={PAGE_LABELS[page]||"Sistema"} user={user}/>
-          <main style={{flex:1,padding:"26px 30px",maxWidth:1300}}>
+      <div className="system-app" style={{fontFamily:"-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif",background:C.bg,minHeight:"100vh"}}>
+        <Sidebar page={page} onNav={setPage} user={user} onLogout={handleLogout} open={mobileNavOpen} onClose={()=>setMobileNavOpen(false)}/>
+        {mobileNavOpen && <button className="system-sidebar-backdrop" type="button" aria-label="Cerrar menú" onClick={()=>setMobileNavOpen(false)}/>}
+        <div className="system-content" style={{marginLeft:228,minHeight:"100vh",display:"flex",flexDirection:"column"}}>
+          <Navbar label={PAGE_LABELS[page]||"Sistema"} user={user} onMenuClick={()=>setMobileNavOpen(!mobileNavOpen)} mobileMenuOpen={mobileNavOpen}/>
+          <main className="system-main" style={{flex:1,padding:"26px 30px",maxWidth:1300}}>
             {renderPage(page, state)}
           </main>
-          <footer style={{padding:"11px 30px",borderTop:`1px solid ${C.border}`,display:"flex",justifyContent:"space-between",alignItems:"center"}}>
-            <span style={{fontSize:12,color:C.textMuted}}>© 2024 E.N.S.E.M. — Sistema de Control Escolar · Plan 2022</span>
+          <footer className="system-footer" style={{padding:"11px 30px",borderTop:`1px solid ${C.border}`,display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+            <span style={{fontSize:12,color:C.textMuted}}>© {new Date().getFullYear()} E.N.S.E.M. — Sistema de Control Escolar · Plan 2022</span>
             <span style={{fontSize:12,color:C.textMuted}}>Formemos hombres que forjen pueblos</span>
           </footer>
         </div>
